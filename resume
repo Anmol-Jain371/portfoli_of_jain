@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Anmol Jain P — Résumé</title>
+<meta name="description" content="Anmol Jain P — AI/ML and fullstack engineer, Bengaluru. Résumé, projects, experience." />
+<meta name="theme-color" content="#04060a" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Instrument+Serif:ital@1&family=Space+Grotesk:wght@300;400;500;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #04060a;
+    --ink: #f2f6fc;
+    --dim: rgba(240, 244, 250, 0.82);
+    --faint: rgba(240, 244, 250, 0.55);
+    --cyan: #7fe9ff;
+    --amber: #ffcf8a;
+    --line: rgba(238, 242, 249, 0.14);
+    --display: "Jost", "Space Grotesk", system-ui, sans-serif;
+    --serif: "Instrument Serif", Georgia, serif;
+    --sans: "Space Grotesk", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scrollbar-width: thin; scrollbar-color: rgba(127, 233, 255, 0.3) transparent; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    position: relative;
+  }
+  /* faint starfield */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(1px 1px at 12% 18%, rgba(255,255,255,.8), transparent),
+      radial-gradient(1px 1px at 72% 8%, rgba(255,255,255,.55), transparent),
+      radial-gradient(1.4px 1.4px at 86% 42%, rgba(200,225,255,.7), transparent),
+      radial-gradient(1px 1px at 34% 62%, rgba(255,255,255,.45), transparent),
+      radial-gradient(1px 1px at 8% 78%, rgba(200,225,255,.5), transparent),
+      radial-gradient(1.6px 1.6px at 58% 88%, rgba(255,255,255,.4), transparent),
+      radial-gradient(1px 1px at 92% 74%, rgba(255,255,255,.6), transparent),
+      radial-gradient(1px 1px at 46% 30%, rgba(255,255,255,.35), transparent),
+      radial-gradient(60% 50% at 78% 6%, rgba(120, 90, 200, 0.16), transparent 70%),
+      radial-gradient(55% 45% at 10% 92%, rgba(30, 90, 140, 0.18), transparent 70%);
+  }
+  a { color: var(--cyan); text-decoration: none; border-bottom: 1px solid rgba(127,233,255,.3); }
+  a:hover { border-color: var(--cyan); }
+
+  .r-top {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.5rem clamp(1.2rem, 5vw, 4rem);
+    border-bottom: 1px solid var(--line);
+  }
+  .r-top a { border: 0; color: var(--faint); font-family: var(--mono); font-size: .62rem; letter-spacing: .22em; text-transform: uppercase; }
+  .r-top a:hover { color: var(--ink); }
+  .r-k { margin: 0; font-family: var(--mono); font-size: .58rem; letter-spacing: .34em; text-transform: uppercase; color: var(--faint); }
+
+  .r-wrap {
+    position: relative;
+    z-index: 1;
+    width: min(64rem, 100% - 3rem);
+    margin: 0 auto;
+    padding: clamp(2.4rem, 6vw, 5rem) 0 6rem;
+  }
+
+  .r-head h1 {
+    margin: 0;
+    font-family: var(--display);
+    font-weight: 200;
+    font-size: clamp(2.2rem, 6.4vw, 4.4rem);
+    letter-spacing: .14em;
+    line-height: 1.05;
+  }
+  .r-role {
+    margin: 1rem 0 0;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(1.1rem, 2.4vw, 1.6rem);
+    color: var(--cyan);
+  }
+  .r-contact {
+    list-style: none;
+    margin: 1.6rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1.6rem;
+    font-family: var(--mono);
+    font-size: .66rem;
+    letter-spacing: .12em;
+    color: var(--faint);
+  }
+  .r-contact a { border: 0; color: var(--dim); }
+  .r-contact a:hover { color: var(--cyan); }
+
+  .r-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+    margin: 1.8rem 0 0;
+  }
+  .ra {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    padding: .6rem 1.1rem;
+    border: 1px solid rgba(238, 242, 249, 0.2);
+    border-radius: 999px;
+    background: rgba(10, 14, 22, 0.6);
+    font-family: var(--mono);
+    font-size: .56rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--ink);
+    transition: border-color .3s, color .3s, box-shadow .3s, background .3s;
+  }
+  .ra:hover { border-color: rgba(127,233,255,.6); color: #fff; background: rgba(127,233,255,.08); box-shadow: 0 0 30px rgba(127,233,255,.16); }
+  .ra.primary { border-color: rgba(127,233,255,.42); background: rgba(127,233,255,.07); color: #fff; }
+  .ra-k { color: var(--cyan); font-size: .48rem; letter-spacing: .1em; }
+  .ra-ico { color: var(--cyan); font-size: .66rem; }
+
+  .r-sum {
+    margin: 2rem 0 0;
+    max-width: 46rem;
+    font-size: 1rem;
+    color: var(--dim);
+  }
+
+  section { margin-top: clamp(2.6rem, 5vw, 4rem); }
+  .r-h {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 0 0 1.5rem;
+    font-family: var(--mono);
+    font-size: .6rem;
+    font-weight: 400;
+    letter-spacing: .34em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+  .r-h::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+  .job { padding: 0 0 1.4rem; border-bottom: 1px solid var(--line); }
+  .job:last-child { border-bottom: 0; padding-bottom: 0; }
+  .job-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .3rem 1rem;
+  }
+  .job h3 {
+    margin: 0;
+    font-family: var(--display);
+    font-weight: 300;
+    font-size: 1.2rem;
+    letter-spacing: .04em;
+  }
+  .job .co { color: var(--faint); font-size: .9rem; margin: .25rem 0 0; }
+  .job .when {
+    font-family: var(--mono);
+    font-size: .58rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--faint);
+    white-space: nowrap;
+  }
+  .job ul { margin: .9rem 0 0; padding-left: 1.1rem; color: var(--dim); font-size: .94rem; }
+  .job li { margin-bottom: .5rem; }
+  .job li::marker { color: rgba(127,233,255,.5); }
+
+  .rpgrid { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .rp {
+    background: #070a10;
+    padding: 1.6rem 1.5rem 1.4rem;
+    scroll-margin-top: 2rem;
+  }
+  .rp .tag {
+    font-family: var(--mono);
+    font-size: .56rem;
+    letter-spacing: .24em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin: 0 0 .7rem;
+  }
+  .rp h3 {
+    margin: 0 0 .6rem;
+    font-family: var(--display);
+    font-weight: 300;
+    font-size: 1.25rem;
+    letter-spacing: .04em;
+  }
+  .rp p { margin: 0 0 .6rem; font-size: .92rem; color: var(--dim); }
+  .rp .stack { font-family: var(--mono); font-size: .58rem; letter-spacing: .12em; color: var(--faint); margin: .9rem 0 0; }
+  .rp .nums {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem 1.2rem;
+    margin: .9rem 0 0;
+    font-family: var(--mono);
+    font-size: .62rem;
+    color: var(--amber);
+  }
+  .rp .nums b { font-weight: 500; color: #fff; }
+  .rp:target { background: #0b1017; box-shadow: inset 2px 0 0 var(--cyan); }
+
+  .skl { display: grid; gap: 1rem 2rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+  .skl div { border-top: 1px solid var(--line); padding-top: .8rem; }
+  .skl h4 {
+    margin: 0 0 .35rem;
+    font-family: var(--mono);
+    font-size: .56rem;
+    font-weight: 400;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+  .skl p { margin: 0; font-size: .9rem; color: var(--dim); }
+
+  .edu { display: grid; gap: 1.2rem; }
+  .edu .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 1rem; border-bottom: 1px solid var(--line); padding-bottom: 1rem; }
+  .edu .row:last-child { border-bottom: 0; padding-bottom: 0; }
+  .edu h3 { margin: 0; font-family: var(--display); font-weight: 300; font-size: 1.05rem; letter-spacing: .03em; }
+  .edu .school { margin: .2rem 0 0; color: var(--faint); font-size: .88rem; }
+  .edu .score { font-family: var(--mono); font-size: .62rem; color: var(--amber); white-space: nowrap; }
+
+  .pub {
+    border: 1px solid var(--line);
+    padding: 1.2rem 1.3rem;
+    background: #070a10;
+  }
+  .pub p { margin: .4rem 0 0; color: var(--dim); font-size: .92rem; }
+  .pub .meta { font-family: var(--mono); font-size: .58rem; letter-spacing: .18em; text-transform: uppercase; color: var(--faint); }
+
+  .r-foot {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--line);
+    padding: 2rem clamp(1.2rem, 5vw, 4rem) 3rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: .56rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+
+  @media (max-width: 620px) {
+    .r-wrap { width: min(64rem, 100% - 2rem); }
+    .r-contact { gap: .4rem 1rem; }
+    .job .when { order: -1; }
+  }
+
+  @media print {
+    body { background: #fff; color: #111; }
+    body::before, .r-top a, .r-actions { display: none; }
+    a { color: #111; border: 0; }
+    .r-wrap { width: 100%; padding: 0; }
+    .r-sum, .job ul, .rp p, .skl p, .pub p, .r-contact { color: #222; }
+    .r-role, .rp .tag { color: #0a6c86; }
+    .r-k, .r-h, .job .co, .job .when, .rp .stack, .skl h4, .edu .school, .pub .meta, .r-foot { color: #555; }
+    .rp, .pub { background: #fff; border-color: #ccc; }
+    .rpgrid { border-color: #ccc; background: #ccc; }
+    .r-foot { padding: 1rem 0 0; }
+    section { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header class="r-top">
+  <a href="index.html">&larr; back to the film</a>
+  <p class="r-k">dossier · anmol jain p</p>
+</header>
+
+<main class="r-wrap">
+
+  <section class="r-head">
+    <h1>ANMOL JAIN P</h1>
+    <p class="r-role">AI / ML &amp; fullstack engineer</p>
+    <ul class="r-contact">
+      <li><a href="mailto:anmoljain277353@gmail.com">anmoljain277353@gmail.com</a></li>
+      <li>+91 97408 08895</li>
+      <li>Bengaluru, India</li>
+      <li><a href="https://github.com/Anmol-Jain371" target="_blank" rel="noopener">github.com/Anmol-Jain371</a></li>
+      <li><a href="https://linkedin.com/in/anmol-jain08" target="_blank" rel="noopener">linkedin.com/in/anmol-jain08</a></li>
+    </ul>
+    <div class="r-actions">
+      <a class="ra primary" href="AnmolJain-P-Resume.pdf" download="AnmolJain-P-Resume.pdf"><span class="ra-k">pdf</span> download r&eacute;sum&eacute; <span class="ra-ico">&#8595;</span></a>
+      <a class="ra" href="https://github.com/Anmol-Jain371" target="_blank" rel="noopener"><span class="ra-k">gh</span> github <span class="ra-ico">&#8599;</span></a>
+      <a class="ra" href="https://linkedin.com/in/anmol-jain08" target="_blank" rel="noopener"><span class="ra-k">in</span> linkedin <span class="ra-ico">&#8599;</span></a>
+    </div>
+    <p class="r-sum">AI/ML-focused MCA student who has built a computer vision pipeline, a browser security tool, and an ML-based resume screening system. Works with Python, PyTorch, FastAPI and React, and is looking for machine learning engineering or full-stack roles.</p>
+  </section>
+
+  <section>
+    <h2 class="r-h">experience</h2>
+    <div class="job">
+      <div class="job-top">
+        <div>
+          <h3>Machine Learning Intern</h3>
+          <p class="co">Prinston Smart Engineers · Bengaluru</p>
+        </div>
+        <span class="when">Mar 2025 — May 2025</span>
+      </div>
+      <ul>
+        <li>Developed and trained ML models for resume–job matching using skill-based matching and semantic text analysis, improving candidate shortlisting accuracy by 40%.</li>
+        <li>Built a full-stack resume screening application with React, TypeScript and Tailwind, integrating NLP resume parsing to cut manual review from 2 hours to 30 minutes per batch.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="r-h">projects</h2>
+    <div class="rpgrid">
+
+      <article class="rp" id="yld">
+        <p class="tag">01 · satellite ml</p>
+        <h3>Spotting YLD from Space</h3>
+        <p>Satellite arecanut mapping and early Yellow Leaf Disease detection for an ISRO / NRSC project across Sringeri and Sulya taluks, Karnataka — processing 10m Sentinel-2 and radar imagery to map 37,400+ hectares of plantation.</p>
+        <p>Random Forest, SVM and AdaBoost models built on red-edge spectral indices for early detection and next-month canopy health forecasting, with a 13.2% error reduction over baselines.</p>
+        <div class="nums"><span><b>R² 0.783</b></span><span><b>95%</b> confidence</span><span><b>−13.2%</b> error</span></div>
+        <p class="stack">Python · Sentinel-2 · Random Forest · SVM · AdaBoost</p>
+      </article>
+
+      <article class="rp" id="sentinelx">
+        <p class="tag">02 · security</p>
+        <h3>SentinelX</h3>
+        <p>Real-time browser security and data-loss-prevention extension. A lightweight detection engine combines pattern matching, Shannon entropy analysis and machine learning to catch exposed API keys, credentials and personal data before they leave the page.</p>
+        <p>The Chromium Manifest V3 extension intercepts paste and form-submit events, warns the user and can redact automatically before sensitive data reaches external sites or AI tools.</p>
+        <div class="nums"><span><b>98%</b> recall</span><span><b>90.7%</b> precision</span><span><b>94.2%</b> F1</span></div>
+        <p class="stack">Chromium MV3 · JavaScript · Entropy Analysis · ML</p>
+      </article>
+
+      <article class="rp" id="visionguard">
+        <p class="tag">03 · computer vision</p>
+        <h3>VisionGuard</h3>
+        <p>Generative-AI anomaly and hallucination detector: a multi-stage pipeline combining YOLOv8 object detection, MediaPipe landmark tracking and a fine-tuned MobileNetV3 classifier, reaching 95% validation accuracy.</p>
+        <p>Image processing was optimised with an MD5-hashed caching layer inside an asynchronous FastAPI backend, cutting repeated scan latency from 1.5s to under 5ms.</p>
+        <div class="nums"><span><b>95%</b> accuracy</span><span><b>1.5s → &lt;5ms</b> repeat scans</span></div>
+        <p class="stack">PyTorch · YOLOv8 · MediaPipe · MobileNetV3 · FastAPI</p>
+      </article>
+
+      <article class="rp" id="analyzer">
+        <p class="tag">04 · cloud</p>
+        <h3>Portfolio Analyzer</h3>
+        <p>Cloud-native candidate screening pipeline: a serverless, event-driven ingestion system on AWS Lambda and SQS, cutting profile processing latency by 85% with fault-tolerant infrastructure-as-code deployment.</p>
+        <p>A multi-format document parser built on SpaCy and Amazon Bedrock automates capability evaluation and reduces manual screening effort by 75%.</p>
+        <div class="nums"><span><b>−85%</b> latency</span><span><b>−75%</b> manual effort</span></div>
+        <p class="stack">AWS Lambda · SQS · Bedrock · SpaCy · Terraform</p>
+      </article>
+
+    </div>
+  </section>
+
+  <section>
+    <h2 class="r-h">skills</h2>
+    <div class="skl">
+      <div><h4>languages</h4><p>Python, Java, SQL, C, JavaScript, TypeScript</p></div>
+      <div><h4>frameworks &amp; libraries</h4><p>FastAPI, React, Tailwind CSS, Scikit-learn, spaCy, MediaPipe, Pydantic</p></div>
+      <div><h4>cloud &amp; devops</h4><p>AWS (Lambda, S3, SQS, Bedrock), Docker, Terraform, Infrastructure as Code</p></div>
+      <div><h4>databases</h4><p>MySQL, PostgreSQL, Supabase</p></div>
+      <div><h4>ml &amp; deep learning</h4><p>PyTorch, TensorFlow, YOLOv8, MobileNetV3, NLP, anomaly detection, transfer learning, time-series forecasting, satellite remote sensing</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="r-h">education</h2>
+    <div class="edu">
+      <div class="row">
+        <div>
+          <h3>Master of Computer Applications (MCA)</h3>
+          <p class="school">RV College of Engineering · Bengaluru</p>
+        </div>
+        <span class="score">CGPA 8.37 · Nov 2025</span>
+      </div>
+      <div class="row">
+        <div>
+          <h3>Bachelor of Computer Applications (BCA)</h3>
+          <p class="school">Global Institute of Management Science · Bengaluru</p>
+        </div>
+        <span class="score">CGPA 7.83 · Sep 2023 – Jun 2025</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="r-h">publication</h2>
+    <div class="pub">
+      <p class="meta">conference presentation · MRICS-1 · aug 2026</p>
+      <p>Rethinking Agile: Limitations, Hybrid Adaptations, and the Rise of AI-Augmented Development</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="r-foot">
+  <span>Anmol Jain P · Bengaluru</span>
+  <span><a href="index.html">return to the film &rarr;</a></span>
+</footer>
+
+</body>
+</html>

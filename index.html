@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Anmol Jain P — AI/ML &amp; Fullstack</title>
+<meta name="description" content="A cinematic scroll through space — the AI/ML, computer vision and fullstack work of Anmol Jain P, Bengaluru." />
+<meta name="theme-color" content="#04060a" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Anmol Jain P — AI/ML &amp; Fullstack" />
+<meta property="og:description" content="Satellite ML, browser security, computer vision and cloud pipelines. Scroll to launch." />
+<meta property="og:image" content="og.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Anmol Jain P — AI/ML &amp; Fullstack" />
+<meta name="twitter:description" content="Satellite ML, browser security, computer vision and cloud pipelines. Scroll to launch." />
+<meta name="twitter:image" content="og.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Instrument+Serif:ital@1&family=Space+Grotesk:wght@300;400;500;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="boot">
+  <div class="boot-in">
+    <p class="boot-k">personal log · 001</p>
+    <h2 class="boot-t">ANMOL JAIN P</h2>
+    <p class="boot-s">AI / ML · Fullstack · Bengaluru</p>
+    <div class="boot-line"><i></i></div>
+    <button class="boot-play" id="bootplay"><span class="bp-ico">&#9654;</span> play the film <span class="bp-t">1:36</span></button>
+    <p class="boot-hint">or scroll to begin</p>
+    <p class="boot-keys">&larr; &rarr; chapters &middot; space film &middot; m sound</p>
+  </div>
+</div>
+
+<div id="actnum" aria-hidden="true">01</div>
+
+<div id="traj" aria-hidden="true">
+  <svg viewBox="0 0 120 110">
+    <path class="tr-line" d="M6 102 C 34 96, 30 74, 48 68 S 74 52, 76 38 S 96 20, 114 8" pathLength="100" />
+    <path class="tr-lit" id="trlit" d="M6 102 C 34 96, 30 74, 48 68 S 74 52, 76 38 S 96 20, 114 8" pathLength="100" />
+    <circle id="trdot" cx="6" cy="102" r="2.8" />
+  </svg>
+  <p class="tr-k"><b id="trpct">0%</b> <span>travelled</span></p>
+</div>
+
+<div class="track" aria-hidden="true"></div>
+
+<canvas id="scene"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ============ astronaut ============ -->
+<div class="stage" aria-hidden="true">
+  <svg id="walker" viewBox="0 0 240 430">
+    <defs>
+      <linearGradient id="suitA" x1="0.1" y1="0" x2="0.9" y2="1">
+        <stop offset="0" stop-color="#ffffff"/>
+        <stop offset="0.38" stop-color="#eef3fa"/>
+        <stop offset="0.72" stop-color="#c3cee0"/>
+        <stop offset="1" stop-color="#8d9ab2"/>
+      </linearGradient>
+      <linearGradient id="suitB" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#dce4f0"/>
+        <stop offset="0.5" stop-color="#b6c2d6"/>
+        <stop offset="1" stop-color="#79879f"/>
+      </linearGradient>
+      <linearGradient id="limb" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#f6f9ff"/>
+        <stop offset="0.55" stop-color="#cfd9e8"/>
+        <stop offset="1" stop-color="#8391a9"/>
+      </linearGradient>
+      <radialGradient id="dome" cx="0.34" cy="0.28" r="0.85">
+        <stop offset="0" stop-color="#ffffff"/>
+        <stop offset="0.45" stop-color="#e7eef8"/>
+        <stop offset="0.82" stop-color="#b3c0d4"/>
+        <stop offset="1" stop-color="#7b889e"/>
+      </radialGradient>
+      <linearGradient id="visorG" x1="0.15" y1="0" x2="0.85" y2="1">
+        <stop offset="0" stop-color="#0a1a24"/>
+        <stop offset="0.28" stop-color="#0e2f3f"/>
+        <stop offset="0.46" stop-color="#1b5570"/>
+        <stop offset="0.62" stop-color="#0d2a38"/>
+        <stop offset="1" stop-color="#03090e"/>
+      </linearGradient>
+      <linearGradient id="visorShift" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ffe6b8" stop-opacity="0.55"/>
+        <stop offset="0.35" stop-color="#8fe6ff" stop-opacity="0.16"/>
+        <stop offset="0.7" stop-color="#c9a6ff" stop-opacity="0.12"/>
+        <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="packG" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#59667d"/>
+        <stop offset="0.5" stop-color="#3d4859"/>
+        <stop offset="1" stop-color="#20262f"/>
+      </linearGradient>
+      <linearGradient id="metalG" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#e9eff8"/>
+        <stop offset="1" stop-color="#94a2b8"/>
+      </linearGradient>
+      <clipPath id="visorClip"><ellipse cx="126" cy="88" rx="39" ry="35"/></clipPath>
+    </defs>
+
+    <!-- backpack -->
+    <g>
+      <rect x="56" y="126" width="128" height="132" rx="26" fill="url(#packG)"/>
+      <rect x="72" y="140" width="96" height="30" rx="10" fill="#4b5769" opacity="0.85"/>
+      <rect x="72" y="182" width="96" height="46" rx="10" fill="#2d343f" opacity="0.7"/>
+      <path d="M56 168h12M56 196h12M172 168h12M172 196h12" stroke="#8ea0b8" stroke-width="2.5" opacity="0.5"/>
+    </g>
+
+    <!-- legs -->
+    <g class="leg legL">
+      <g stroke-linecap="round" fill="none">
+        <path d="M106 238 L92 306" stroke="url(#limb)" stroke-width="36"/>
+        <path d="M92 306 L84 372" stroke="url(#limb)" stroke-width="30"/>
+        <path d="M92 306 L84 372" stroke="#ffffff" stroke-width="6" opacity="0.25"/>
+      </g>
+      <path d="M66 372 h34 a10 10 0 0 1 10 10 v10 a8 8 0 0 1-8 8 h-30 a10 10 0 0 1-10-10 v-8z" fill="#39414f"/>
+      <path d="M66 386h40" stroke="#9fb0c8" stroke-width="2" opacity="0.45"/>
+    </g>
+    <g class="leg legR">
+      <g stroke-linecap="round" fill="none">
+        <path d="M134 238 L152 300" stroke="url(#limb)" stroke-width="36"/>
+        <path d="M152 300 L160 364" stroke="url(#limb)" stroke-width="30"/>
+        <path d="M152 300 L160 364" stroke="#ffffff" stroke-width="6" opacity="0.18"/>
+      </g>
+      <path d="M142 364 h34 a10 10 0 0 1 10 10 v12 a8 8 0 0 1-8 8 h-30 a10 10 0 0 1-10-10 v-10z" fill="#39414f"/>
+      <path d="M142 380h40" stroke="#9fb0c8" stroke-width="2" opacity="0.45"/>
+    </g>
+
+    <!-- torso -->
+    <path d="M74 156 C74 134 92 124 120 124 C148 124 166 134 166 156 L170 210 C172 238 156 254 120 256 C84 254 68 238 70 210 Z" fill="url(#suitA)"/>
+    <path d="M74 156 C74 134 92 124 120 124 L120 256 C84 254 68 238 70 210 Z" fill="#ffffff" opacity="0.28"/>
+    <path d="M92 132 C104 124 136 124 150 134" stroke="#ffffff" stroke-width="4" opacity="0.5" fill="none"/>
+    <!-- chest panel -->
+    <rect x="94" y="176" width="52" height="44" rx="9" fill="#2b323d"/>
+    <rect x="99" y="181" width="42" height="20" rx="5" fill="#0d141b"/>
+    <circle cx="106" cy="191" r="3" fill="#7fe9ff"/>
+    <circle cx="117" cy="191" r="3" fill="#ffcf7a" opacity="0.9"/>
+    <circle cx="128" cy="191" r="3" fill="#8f9fb5" opacity="0.8"/>
+    <path d="M101 208h38M101 215h24" stroke="#8fa0b8" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+    <!-- neck ring -->
+    <rect x="94" y="118" width="52" height="16" rx="8" fill="url(#metalG)"/>
+
+    <!-- arms -->
+    <g class="arm armL">
+      <g stroke-linecap="round" fill="none">
+        <path d="M84 162 L60 200" stroke="url(#limb)" stroke-width="26"/>
+        <path d="M60 200 L44 244" stroke="url(#limb)" stroke-width="22"/>
+      </g>
+      <circle cx="42" cy="252" r="14" fill="#e6ecf6" stroke="#8b99b0" stroke-width="1.5"/>
+      <path d="M32 250h20" stroke="#c2cddc" stroke-width="2.5" opacity="0.8"/>
+    </g>
+    <g class="arm armR">
+      <g stroke-linecap="round" fill="none">
+        <path d="M160 160 L190 196" stroke="url(#limb)" stroke-width="26"/>
+        <path d="M190 196 L206 238" stroke="url(#limb)" stroke-width="22"/>
+      </g>
+      <circle cx="209" cy="246" r="14" fill="#e6ecf6" stroke="#8b99b0" stroke-width="1.5"/>
+      <path d="M199 244h20" stroke="#c2cddc" stroke-width="2.5" opacity="0.8"/>
+    </g>
+
+    <!-- helmet -->
+    <circle cx="120" cy="86" r="54" fill="url(#dome)"/>
+    <path d="M72 78 A54 54 0 0 1 100 38" stroke="#ffffff" stroke-width="5" fill="none" opacity="0.75" stroke-linecap="round"/>
+    <ellipse cx="126" cy="88" rx="39" ry="35" fill="url(#visorG)"/>
+    <ellipse cx="126" cy="88" rx="39" ry="35" fill="url(#visorShift)"/>
+    <g clip-path="url(#visorClip)">
+      <rect class="glint" x="78" y="60" width="26" height="80" fill="#ffffff" opacity="0.14" transform="rotate(24 91 100)"/>
+    </g>
+    <path d="M104 66 C118 58 140 62 148 74" stroke="#ffffff" stroke-width="4" fill="none" opacity="0.45" stroke-linecap="round"/>
+    <path d="M100 100 C112 116 140 116 152 100" stroke="#5ad4f5" stroke-width="2.5" fill="none" opacity="0.35"/>
+    <path d="M66 86 A54 54 0 0 0 80 124" stroke="#7fe9ff" stroke-width="3" fill="none" opacity="0.5" stroke-linecap="round"/>
+    <path d="M174 86 A54 54 0 0 1 160 124" stroke="#ffcf8a" stroke-width="3" fill="none" opacity="0.35" stroke-linecap="round"/>
+  </svg>
+</div>
+
+<!-- ============ skills orbit ============ -->
+<div class="skills-wrap" aria-hidden="true">
+  <div class="dizzy d1"></div>
+  <div class="dizzy d2"></div>
+  <div id="skills"></div>
+</div>
+
+<!-- ============ captions ============ -->
+<main>
+
+  <section class="cap act-hero" data-range="0.000,0.088">
+    <div class="cap-in">
+      <p class="eyebrow">mission log · 001</p>
+      <h1>ANMOL<br>JAIN&nbsp;P</h1>
+      <p class="sub">AI/ML &amp; Fullstack Developer — Bengaluru</p>
+      <p class="cue"><span></span>scroll to launch</p>
+    </div>
+  </section>
+
+  <section class="cap cap-left" data-range="0.096,0.156">
+    <div class="cap-in">
+      <p class="eyebrow">subject</p>
+      <ul class="data">
+        <li><span>designation</span>Anmol Jain P</li>
+        <li><span>discipline</span>AI &amp; Machine Learning / Fullstack</li>
+        <li><span>origin</span>Bengaluru, India</li>
+        <li><span>status</span>open to work</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cap cap-left" data-range="0.150,0.196">
+    <div class="cap-in narrow">
+      <p class="eyebrow">thrust</p>
+      <h2>accelerating.</h2>
+      <p class="sub">nothing out here but light, dust and a long way to go.</p>
+    </div>
+  </section>
+
+  <section class="cap cap-left" data-range="0.199,0.260">
+    <div class="cap-in narrow">
+      <p class="eyebrow">anomaly detected</p>
+      <h2>there is a<br><em>wormhole</em> ahead.</h2>
+      <p class="sub">it wasn't on any chart.</p>
+    </div>
+  </section>
+
+  <section class="cap cap-bottom" data-range="0.262,0.328">
+    <div class="cap-in narrow">
+      <p class="eyebrow mono">spacing folding · do not resist</p>
+      <h2 class="wobble">— hold on —</h2>
+    </div>
+  </section>
+
+  <section class="cap cap-bottom" data-range="0.334,0.450">
+    <div class="cap-in">
+      <p class="eyebrow">helmet sync · spinning</p>
+      <h2>everything i know<br>is <em>in here.</em></h2>
+      <p class="sub">the tools rattling around my head.</p>
+    </div>
+  </section>
+
+  <section class="cap cap-right" data-range="0.456,0.520">
+    <div class="cap-in narrow">
+      <p class="eyebrow">exit vector</p>
+      <h2>a galaxy<br>that isn't <em>mine.</em></h2>
+    </div>
+  </section>
+
+  <section class="cap cap-bottom" data-range="0.526,0.618">
+    <div class="cap-in narrow">
+      <p class="eyebrow">gravity signature</p>
+      <h2>something<br>swallowed the light.</h2>
+      <p class="sub">a black hole, eleven billion suns heavy.</p>
+    </div>
+  </section>
+
+  <section class="cap cap-bottom" data-range="0.622,0.700">
+    <div class="cap-in narrow">
+      <p class="eyebrow warn">warning · tidal lock</p>
+      <h2>it's pulling<br>me in.</h2>
+    </div>
+  </section>
+
+  <section class="cap" data-range="0.704,0.752">
+    <div class="cap-in narrow">
+      <p class="eyebrow">orbit log</p>
+      <h2>things i built<br><em>along the way.</em></h2>
+    </div>
+  </section>
+
+  <article class="project" data-range="0.752,0.790">
+    <div class="card">
+      <span class="pnum" aria-hidden="true">01</span>
+      <p class="ptag">01 · satellite ml</p>
+      <h3>Spotting YLD from Space</h3>
+      <p class="pdesc">ISRO / NRSC satellite pipeline over Sringeri and Sulya, mapping 37,400+ hectares of arecanut with 10m Sentinel-2 and radar imagery. Red-edge indices with Random Forest, SVM and AdaBoost hit R² 0.783 for early Yellow Leaf Disease detection.</p>
+      <p class="pstack">Python · Sentinel-2 · Random Forest · AdaBoost</p>
+      <a class="plink" href="resume.html#yld">read the case study <span>↗</span></a>
+    </div>
+  </article>
+
+  <article class="project" data-range="0.788,0.828">
+    <div class="card">
+      <span class="pnum" aria-hidden="true">02</span>
+      <p class="ptag">02 · security</p>
+      <h3>SentinelX</h3>
+      <p class="pdesc">Real-time browser DLP that catches exposed API keys and credentials before they reach a site. Pattern matching, Shannon entropy and ML scored 98% recall, 90.7% precision and 94.2% F1 on the benchmark.</p>
+      <p class="pstack">Chromium MV3 · JavaScript · Entropy Analysis · ML</p>
+      <a class="plink" href="resume.html#sentinelx">read the case study <span>↗</span></a>
+    </div>
+  </article>
+
+  <article class="project" data-range="0.826,0.866">
+    <div class="card">
+      <span class="pnum" aria-hidden="true">03</span>
+      <p class="ptag">03 · computer vision</p>
+      <h3>VisionGuard</h3>
+      <p class="pdesc">Generative-AI anomaly and hallucination detector: YOLOv8 detection, MediaPipe landmarks and a fine-tuned MobileNetV3 classifier at 95% validation accuracy. An MD5 cache in the FastAPI backend cut repeat scans from 1.5s to under 5ms.</p>
+      <p class="pstack">PyTorch · YOLOv8 · MediaPipe · FastAPI</p>
+      <a class="plink" href="resume.html#visionguard">read the case study <span>↗</span></a>
+    </div>
+  </article>
+
+  <article class="project" data-range="0.864,0.900">
+    <div class="card">
+      <span class="pnum" aria-hidden="true">04</span>
+      <p class="ptag">04 · cloud</p>
+      <h3>Portfolio Analyzer</h3>
+      <p class="pdesc">Serverless candidate-screening pipeline on AWS Lambda and SQS that cut profile processing latency by 85%. SpaCy and Amazon Bedrock parse any document format and evaluate capability, dropping manual screening effort by 75%.</p>
+      <p class="pstack">AWS · Lambda · SQS · spaCy · Bedrock · Terraform</p>
+      <a class="plink" href="resume.html#analyzer">read the case study <span>↗</span></a>
+    </div>
+  </article>
+
+  <section class="identity" data-range="0.900,0.954">
+    <div class="cap-in">
+      <p class="eyebrow warn">event horizon · last transmission</p>
+      <h2>ANMOL JAIN P</h2>
+      <ul class="data small">
+        <li><span>role</span>AI/ML + Fullstack Developer</li>
+        <li><span>base</span>Bengaluru, India</li>
+        <li><span>study</span>MCA · RV College of Engineering</li>
+        <li><span>mail</span><a href="mailto:anmoljain277353@gmail.com">anmoljain277353@gmail.com</a></li>
+        <li><span>links</span><a href="https://github.com/Anmol-Jain371" target="_blank" rel="noopener">github</a> / <a href="https://linkedin.com/in/anmol-jain08" target="_blank" rel="noopener">linkedin</a></li>
+      </ul>
+      <p class="sub faint">if you're reading this, the light got out. so did i.</p>
+    </div>
+  </section>
+
+  <section class="end" data-range="0.972,1.000">
+    <div class="cap-in">
+      <p class="eyebrow">signal restored</p>
+      <h2 class="endname">ANMOL JAIN P</h2>
+      <p class="sub">still drifting. still building.</p>
+      <div class="final-actions">
+        <a class="fa primary" href="AnmolJain-P-Resume.pdf" download="AnmolJain-P-Resume.pdf">
+          <span class="fa-k">pdf</span> download r&eacute;sum&eacute; <span class="fa-ico">&#8595;</span>
+        </a>
+        <a class="fa" href="https://github.com/Anmol-Jain371" target="_blank" rel="noopener">
+          <span class="fa-k">gh</span> github <span class="fa-ico">&#8599;</span>
+        </a>
+        <a class="fa" href="https://linkedin.com/in/anmol-jain08" target="_blank" rel="noopener">
+          <span class="fa-k">in</span> linkedin <span class="fa-ico">&#8599;</span>
+        </a>
+      </div>
+      <p class="fa-sub"><a href="resume.html">or read the full dossier in the browser &rarr;</a></p>
+      <p class="fa-sub"><a href="mailto:anmoljain277353@gmail.com">anmoljain277353@gmail.com</a></p>
+      <button class="boot-play replay" id="replay"><span class="bp-ico">&#8635;</span> replay the film</button>
+      <p class="credit">written, built &amp; flown by anmol jain p</p>
+      <p class="cue small">↑ scroll back to the beginning</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ hud ============ -->
+<div class="hud" aria-hidden="true">
+  <div class="hud-l">
+    <span class="dot"></span><span id="hud-phase">DRIFT</span>
+  </div>
+  <div class="hud-r mono">
+    <span id="hud-time">T+ 00:00:00</span>
+    <span id="hud-speed">0.000 c</span>
+    <span id="hud-dist">0 ly</span>
+    <span id="hud-g">g 1.0</span>
+  </div>
+</div>
+<nav class="rail" id="rail" aria-label="mission chapters">
+  <span class="rail-fill" id="railfill" aria-hidden="true"></span>
+  <button data-go="0.000"><em>drift</em><i></i></button>
+  <button data-go="0.120"><em>thrust</em><i></i></button>
+  <button data-go="0.205"><em>anomaly</em><i></i></button>
+  <button data-go="0.285"><em>transit</em><i></i></button>
+  <button data-go="0.370"><em>mind</em><i></i></button>
+  <button data-go="0.490"><em>galaxy</em><i></i></button>
+  <button data-go="0.600"><em>gravity</em><i></i></button>
+  <button data-go="0.800"><em>archive</em><i></i></button>
+  <button data-go="0.925"><em>horizon</em><i></i></button>
+  <button data-go="0.990"><em>after</em><i></i></button>
+</nav>
+
+<button id="sound" class="snd" aria-pressed="false" aria-label="toggle ambient sound">
+  <span class="snd-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <em>sound</em>
+</button>
+
+<button id="fs" class="snd fs" aria-label="toggle fullscreen">
+  <span class="fs-ico" aria-hidden="true"></span>
+  <em>full</em>
+</button>
+
+<div id="playhint" aria-hidden="true">auto &middot; scroll to take control</div>
+
+<div class="bars" aria-hidden="true"><i class="top"></i><i class="bottom"></i></div>
+<div id="shock" aria-hidden="true"><i></i><i></i><i></i></div>
+<div id="reticle" aria-hidden="true"><i class="r-o"></i><i class="r-i"></i></div>
+<div id="flash" aria-hidden="true"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
