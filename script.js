@@ -43,6 +43,8 @@
   var W = 0, H = 0, DPR = 1, U = 800;
   var base = [], stars3 = [], dust = [], bokeh = [], nebula = [], asteroids = [], infall = [];
   var jets = [], shots = [];
+  var orbitalPlate = createOrbitalPlate();
+  var galaxyStrip = document.createElement('canvas');
 
   /* ---------------------------------------------------------
      fields
@@ -115,6 +117,7 @@
     scene.style.height = H + 'px';
     U = Math.min(W, H);
     buildField();
+    paintGalaxyStrip();
   }
 
   /* ---------------------------------------------------------
@@ -747,11 +750,12 @@
   /* ---------------------------------------------------------
      the galaxy band, the jet plume, shooting stars
      --------------------------------------------------------- */
-  function drawMilkyWay(now, t) {
-    var len = Math.hypot(W, H) * 1.05;
-    ctx.save();
-    ctx.translate(W * 0.5, H * 0.5);
-    ctx.rotate(-0.46 + t * 0.07 + Math.sin(now * 0.00002) * 0.01);
+  function paintGalaxyStrip() {
+    var len = Math.min(1800, Math.ceil(Math.hypot(W, H)));
+    galaxyStrip.width = len * 2;
+    galaxyStrip.height = Math.ceil(len * 0.34);
+    var ctx = galaxyStrip.getContext('2d');
+    ctx.translate(len, galaxyStrip.height / 2);
 
     var g = ctx.createLinearGradient(0, -len * 0.17, 0, len * 0.17);
     g.addColorStop(0, 'rgba(120,150,220,0)');
@@ -769,12 +773,46 @@
       ctx.fillStyle = 'rgba(226,236,255,' + (0.07 + hsh(i + 23) * 0.22) + ')';
       ctx.beginPath(); ctx.arc(x, y, 0.4 + hsh(i + 11) * 0.85, 0, TAU); ctx.fill();
     }
+  }
+
+  function drawMilkyWay(now, t) {
+    var len = Math.hypot(W, H) * 1.05;
+    ctx.save();
+    ctx.translate(W * 0.5, H * 0.5);
+    ctx.rotate(-0.46 + t * 0.07 + Math.sin(now * 0.00002) * 0.01);
+    ctx.drawImage(galaxyStrip, -len, -len * 0.17, len * 2, len * 0.34);
+    ctx.restore();
+  }
+
+  function drawOrbit(now, t) {
+    var outbound = smooth(0, 0.19, t);
+    var home = smooth(0.963, 1, t);
+    if (outbound === 1 && home === 0) return;
+    var drift = reduceMotion ? 0 : Math.sin(now * 0.00012) * U * 0.008;
+    var radius = W * (0.96 - outbound * 0.24);
+    var x = W * (0.65 - outbound * 0.33) + drift;
+    var y = H * (0.76 + outbound * 0.55 - home * 0.43) + radius;
+    var sx = x + radius * 0.24;
+    var sy = y - radius * Math.sqrt(1 - 0.24 * 0.24) - U * 0.01;
+    var reach = U * 0.21;
+    ctx.save();
+    ctx.globalAlpha = 1 - outbound + home;
+    var corona = ctx.createRadialGradient(sx, sy, 0, sx, sy, reach);
+    corona.addColorStop(0, '#fff4d4');
+    corona.addColorStop(0.035, '#ffd59b');
+    corona.addColorStop(0.095, 'rgba(255,177,102,0.60)');
+    corona.addColorStop(0.4, 'rgba(240,127,65,0.13)');
+    corona.addColorStop(1, 'rgba(220,107,64,0)');
+    ctx.fillStyle = corona;
+    ctx.fillRect(sx - reach, sy - reach, reach * 2, reach * 2);
+    ctx.drawImage(orbitalPlate, x - radius, y - radius, radius * 2, radius * 2);
     ctx.restore();
   }
 
   function updateJets(now, dt, ast, warp) {
     if (warp > 0.1) {
-      var n = Math.round(warp * 5);
+      var expected = warp * dt * 0.21;
+      var n = Math.floor(expected) + (rand() < expected % 1 ? 1 : 0);
       for (var e = 0; e < n; e++) {
         jets.push({
           x: ast.x + (Math.random() - 0.5) * U * 0.07,
@@ -809,7 +847,7 @@
   }
 
   function drawShootingStars(now, dt) {
-    if (Math.random() < 0.0052 && shots.length < 4) {
+    if (Math.random() < 1 - Math.exp(-dt * 0.00031) && shots.length < 4) {
       shots.push({
         x: Math.random() * W * 0.9,
         y: Math.random() * H * 0.5,
@@ -858,13 +896,14 @@
       + 0.055 * smooth(0.24, 0.32, t) * (1 - smooth(0.36, 0.46, t))
       + 0.10 * smooth(0.58, 0.86, t) * (1 - smooth(0.94, 0.972, t))
       + 0.16 * smooth(0.9, 0.962, t) * (1 - smooth(0.962, 0.978, t));
-    var shakeX = Math.sin(now * 0.052) * warp * 7 + mX * U * 0.013;
-    var shakeY = Math.cos(now * 0.047) * warp * 5 + mY * U * 0.013;
+    var bank = smooth(0.07, 0.21, t) * (1 - smooth(0.22, 0.34, t));
+    var shakeX = U * (bank * 0.034 + mX * 0.009);
+    var shakeY = U * (-bank * 0.018 + mY * 0.009);
     var roll = 0.03 * smooth(0.6, 0.75, t) * (1 - smooth(0.82, 0.9, t))
       + 0.16 * smooth(0.9, 0.962, t) * (1 - smooth(0.97, 0.985, t));
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     ctx.translate(cx + shakeX, cy + shakeY);
-    ctx.rotate(roll);
+    ctx.rotate(roll - bank * 0.045);
     ctx.scale(zoom, zoom);
     ctx.translate(-cx, -cy);
 
@@ -946,10 +985,9 @@
     ctx.lineCap = 'round';
     for (var h = 0; h < stars3.length; h++) {
       var q = stars3[h];
-      var zPrev = q.z;
       q.z -= speed * (dt / 1000) * 1.6;
       if (q.z <= 0.035) { q.z = 1; q.x = (rand() * 2 - 1) * 1.7; q.y = (rand() * 2 - 1) * 1.7; }
-      var z2 = Math.min(1.2, q.z + speed * (dt / 1000) * 1.6 + 0.001);
+      var z2 = Math.min(1.2, q.z + speed * 0.024 + 0.001);
       var x1 = cx + (q.x / q.z) * fov * 0.35;
       var y1 = cy + (q.y / q.z) * fov * 0.35;
       var x0 = cx + (q.x / z2) * fov * 0.35;
@@ -963,7 +1001,6 @@
         ctx.fillStyle = 'rgba(255,255,255,' + (alpha * 0.28) + ')';
         ctx.beginPath(); ctx.arc(x1, y1, (1 - q.z) * 7, 0, TAU); ctx.fill();
       }
-      void zPrev;
     }
     ctx.restore();
 
@@ -996,6 +1033,7 @@
     }
     ctx.restore();
 
+    drawOrbit(now, t);
     /* trail + jet plume behind the astronaut */
     drawTrail(ast.x, ast.y, vel.x, vel.y, warp);
     updateJets(now, dt, ast, warp);
@@ -1418,7 +1456,7 @@
     var max = document.body.scrollHeight - window.innerHeight;
     var y = window.scrollY;
     target = max > 0 ? clamp(y / max, 0, 1) : 0;
-    scrollBoost = Math.min(1, Math.abs(y - lastY) / 90);
+    scrollBoost = playing ? 0 : Math.min(1, Math.abs(y - lastY) / 90);
     lastY = y;
   }
 
@@ -1464,20 +1502,20 @@
     var accel = smooth(0.075, 0.185, t) * (1 - smooth(0.24, 0.31, t));
     var tunnel = smooth(0.22, 0.3, t) * (1 - smooth(0.34, 0.42, t));
     var fall = smooth(0.86, 0.95, t);
-    scrollBoost *= 0.93;
+    scrollBoost *= Math.pow(0.93, dt / 16.67);
     var warp = clamp(accel * 0.85 + tunnel * 1.0 + fall * 0.55 + scrollBoost * 0.45, 0, 1);
 
     var calm = smooth(0.962, 0.996, t);
-    mX += (tmX - mX) * 0.045;
-    mY += (tmY - mY) * 0.045;
+    var pointerEase = 1 - Math.exp(-dt / 320);
+    mX += (tmX - mX) * pointerEase;
+    mY += (tmY - mY) * pointerEase;
     audioUpdate(t, warp);
 
     var st = walkerAt(t);
     var px = (st.x / 100) * U + Math.sin(now * 0.0009) * 4;
     var py = (st.y / 100) * U + Math.cos(now * 0.0012) * 6;
-    var shake = warp * (tunnel > 0.2 ? 5 : 2.5);
-    px += Math.sin(now * 0.05) * shake;
-    py += Math.cos(now * 0.043) * shake;
+    px += Math.sin(now * 0.0011) * warp * 2;
+    py += Math.cos(now * 0.0008) * warp * 3;
 
     /* the peaceful free-fall: long slow arcs, a slow tumble */
     px += (Math.sin(now * 0.00034) * U * 0.024 + mX * U * 0.02) * calm;
@@ -1515,7 +1553,7 @@
       + smooth(0.58, 0.66, t) * (1 - smooth(0.86, 0.94, t)) * 0.34
       + smooth(0.88, 0.95, t) * (1 - smooth(0.955, 0.968, t)) * 0.42
       + Math.exp(-Math.pow((t - 0.9645) / 0.02, 2)) * 0.6;
-    bloom(clamp(bloomAmt, 0, 1.4));
+    if (bloomAmt > 0.20) bloom(clamp((bloomAmt - 0.20) * 0.65, 0, 0.65));
 
     updateDOM(now, t, warp, st);
     reticleTick();

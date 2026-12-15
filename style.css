@@ -782,9 +782,9 @@ h2 em {
   font-size: 0.52rem;
   letter-spacing: 0.34em;
   text-transform: uppercase;
-  color: rgba(238, 242, 249, 0.22);
-  animation: bootpulse 3s ease-in-out infinite;
+  color: rgba(238, 242, 249, 0.72);
 }
+.boot-hint a { color: #e6eaf1; text-underline-offset: 0.35em; }
 @keyframes bootpulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
 
 /* ---------------- act numerals ---------------- */
