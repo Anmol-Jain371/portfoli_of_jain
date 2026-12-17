@@ -1,0 +1,26 @@
+.mission-index,.map-controls,.dates,.stages,.trace {display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
+.mission-index {margin-bottom:1rem}
+.mission-index a,.rp button,.rp select {color:#e3eeed;background:#132126;border:1px solid #496268;padding:.65em .9em;font:inherit}
+.rp a,.mission-index a {color:#acd9d4;text-underline-offset:.24em}
+.rp button,.rp select,.rp input[type=range] {cursor:pointer}
+.rp h4 {margin:0 0 .4rem;font:500 1.15rem var(--display)}
+.observatory,.experiment-redact,.experiment-cache,.experiment-queue {margin:1.4rem 0 .3rem;padding:clamp(.7rem,2vw,1.6rem);background:#101b1c;border-left:2px solid #91bab1}
+.observatory {--cut:50%}
+.map-controls,.dates {justify-content:space-between;font: .75rem var(--mono);margin:.55rem 0}
+.tile {position:relative;aspect-ratio:4/3;overflow:hidden;outline:1px solid #839c91}
+.tile img {position:absolute;inset:0;width:100%;height:100%}
+.tile img:nth-child(2) {clip-path:inset(0 0 0 var(--cut))}
+.divider {position:absolute;inset:0 auto 0 var(--cut);border-left:2px solid white}
+.town {position:absolute;left:53.4%;top:53.5%;font: .72rem var(--mono);color:white;background:#112426d9;padding:.2rem}
+.swipe,.observatory figcaption,.rp output,.experiment-redact label {display:block;margin:.8rem 0;font-size:.88rem}
+.swipe input,.experiment-redact input {width:100%;min-height:40px;accent-color:#a2d1c1}
+.observatory figcaption strong {display:block}
+.experiment-redact {background:#231c22;border-color:#be92a5}
+.experiment-redact input {background:#100e13;color:#faf5fa;border:1px solid #71616d;padding:.5rem}
+.experiment-cache {background:#19202c;border-color:#91add2}
+.experiment-queue {background:#211f18;border-color:#bbad84}
+.rp output {font-family:var(--mono);color:#d4e4eb;overflow-wrap:anywhere}
+.trace {padding:0;list-style:none}.trace li {padding:.4rem;border-bottom:2px solid #819dbb}
+.trace.hit li:nth-child(n+2) {opacity:.45;text-decoration:line-through}
+.stages [aria-pressed=true] {background:#ddd4b4;color:#211f18}
+@media print {.mission-index,.experiment-redact,.experiment-cache,.experiment-queue,.observatory {display:none}}

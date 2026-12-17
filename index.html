@@ -21,6 +21,8 @@
 <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+<noscript><style>body > :not(noscript){display:none!important}</style><p><a href="resume.html">Explore Anmol’s projects and résumé</a></p></noscript>
+<a class="dossier-shortcut" href="resume.html#yld">Project archive ↗</a>
 
 <div id="boot">
   <div class="boot-in">
@@ -56,10 +58,10 @@
   <svg id="walker" viewBox="0 0 240 430">
     <defs>
       <linearGradient id="suitA" x1="0.1" y1="0" x2="0.9" y2="1">
-        <stop offset="0" stop-color="#ffffff"/>
-        <stop offset="0.38" stop-color="#eef3fa"/>
-        <stop offset="0.72" stop-color="#c3cee0"/>
-        <stop offset="1" stop-color="#8d9ab2"/>
+        <stop offset="0" stop-color="#243344"/>
+        <stop offset="0.42" stop-color="#657788"/>
+        <stop offset="0.86" stop-color="#acbabf"/>
+        <stop offset="1" stop-color="#ffda9d"/>
       </linearGradient>
       <linearGradient id="suitB" x1="0" y1="0" x2="1" y2="1">
         <stop offset="0" stop-color="#dce4f0"/>
@@ -67,15 +69,16 @@
         <stop offset="1" stop-color="#79879f"/>
       </linearGradient>
       <linearGradient id="limb" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stop-color="#f6f9ff"/>
-        <stop offset="0.55" stop-color="#cfd9e8"/>
-        <stop offset="1" stop-color="#8391a9"/>
+        <stop offset="0" stop-color="#233445"/>
+        <stop offset="0.55" stop-color="#82939c"/>
+        <stop offset="0.93" stop-color="#bac2c0"/>
+        <stop offset="1" stop-color="#ffda9d"/>
       </linearGradient>
-      <radialGradient id="dome" cx="0.34" cy="0.28" r="0.85">
-        <stop offset="0" stop-color="#ffffff"/>
-        <stop offset="0.45" stop-color="#e7eef8"/>
-        <stop offset="0.82" stop-color="#b3c0d4"/>
-        <stop offset="1" stop-color="#7b889e"/>
+      <radialGradient id="dome" cx="0.96" cy="0.63" r="0.96">
+        <stop offset="0" stop-color="#ffe4b1"/>
+        <stop offset="0.22" stop-color="#bebfb3"/>
+        <stop offset="0.72" stop-color="#667888"/>
+        <stop offset="1" stop-color="#2c3c4b"/>
       </radialGradient>
       <linearGradient id="visorG" x1="0.15" y1="0" x2="0.85" y2="1">
         <stop offset="0" stop-color="#0a1a24"/>
@@ -168,7 +171,7 @@
     <ellipse cx="126" cy="88" rx="39" ry="35" fill="url(#visorG)"/>
     <ellipse cx="126" cy="88" rx="39" ry="35" fill="url(#visorShift)"/>
     <g clip-path="url(#visorClip)">
-      <rect class="glint" x="78" y="60" width="26" height="80" fill="#ffffff" opacity="0.14" transform="rotate(24 91 100)"/>
+      <ellipse cx="127" cy="114" rx="44" ry="18" fill="#07141e" stroke="#c8ad86" stroke-width="1.3"/>
     </g>
     <path d="M104 66 C118 58 140 62 148 74" stroke="#ffffff" stroke-width="4" fill="none" opacity="0.45" stroke-linecap="round"/>
     <path d="M100 100 C112 116 140 116 152 100" stroke="#5ad4f5" stroke-width="2.5" fill="none" opacity="0.35"/>
@@ -268,7 +271,19 @@
     </div>
   </section>
 
-  <article class="project" data-range="0.752,0.790">
+  <article class="project yld" data-range="0.752,0.790">
+    <figure class="ground-pass" inert>
+      <div class="map-window">
+        <img loading="lazy" src="imagery/20250214.webp" alt="Sringeri on 14 February 2025">
+        <img loading="lazy" class="risk-layer" src="imagery/20250306.webp" alt="The same extent on 6 March 2025">
+        <span class="map-seam" aria-hidden="true"></span>
+        <input id="map-split" type="range" min="0" max="100" value="50" aria-label="Percentage of satellite image revealed" aria-describedby="map-key">
+      </div>
+      <figcaption id="map-key"><strong>Sringeri · Karnataka</strong><br>
+        14 Feb / 06 Mar 2025 · True colour<br>
+        Contains modified Copernicus Sentinel data 2025.
+      </figcaption>
+    </figure>
     <div class="card">
       <span class="pnum" aria-hidden="true">01</span>
       <p class="ptag">01 · satellite ml</p>
@@ -374,7 +389,7 @@
   <button data-go="0.370"><em>mind</em><i></i></button>
   <button data-go="0.490"><em>galaxy</em><i></i></button>
   <button data-go="0.600"><em>gravity</em><i></i></button>
-  <button data-go="0.800"><em>archive</em><i></i></button>
+  <button data-go="0.775"><em>archive</em><i></i></button>
   <button data-go="0.925"><em>horizon</em><i></i></button>
   <button data-go="0.990"><em>after</em><i></i></button>
 </nav>

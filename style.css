@@ -303,6 +303,37 @@ h2 em {
 /* ---------------- projects ---------------- */
 
 .project { align-items: center; justify-content: flex-end; padding-right: 7vw; }
+.project.yld { justify-content: center; gap: clamp(16px,3vw,54px); }
+.ground-pass { --split: 50%; margin: 0; flex: 1 1 44%; max-width: 590px; min-width: 0; padding: 8px; border: 1px solid #577073; background: #101a22; color: #dee9e8; }
+.ground-pass[inert] { pointer-events: none; }
+.economy .grain {display:none}
+.economy .card {backdrop-filter:none}
+.dossier-shortcut {position:fixed;bottom:1.2rem;left:1.2rem;z-index:12;color:#d5dfdf;background:#111922e8;padding:.65rem .9rem;font: .72rem var(--mono);text-decoration:none;border-bottom:1px solid #82979d}
+.dossier-shortcut:focus-visible {outline:2px solid #ffda9d}
+.yld.live .ground-pass { pointer-events: auto; }
+.ground-pass {transform:translateY(14px) scale(.96);transform-origin:50% 64%;transition:transform .8s cubic-bezier(.2,.75,.25,1)}
+.yld.live .ground-pass {transform:none}
+@media (prefers-reduced-motion:reduce) {.ground-pass {transform:none;transition:none}}
+.map-window { position: relative; aspect-ratio: 4 / 3; overflow: hidden; }
+.map-window img { position: absolute; width: 100%; height: 100%; inset: 0; }
+.map-window .risk-layer { clip-path: inset(0 0 0 var(--split)); }
+.map-seam { position: absolute; left: var(--split); inset-block: 0; border-left: 2px solid white; filter: drop-shadow(0 0 2px #15222a); }
+.map-seam::after { content: '‹ ›'; position: absolute; top: 50%; left: 0; transform: translate(-50%,-50%); padding: 4px 7px; background: #12212c; color: white; border: 1px solid white; white-space: nowrap; }
+#map-split { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.map-window:focus-within { outline: 2px solid #ffd392; outline-offset: 2px; }
+.ground-pass figcaption { padding: 8px 4px 2px; font: 12px/1.55 var(--mono); }
+.ground-pass a { color: #b2dad9; }
+.mission-steps {display:flex;margin-top:.55rem;gap:.2rem}
+.mission-steps a {display:grid;place-items:center;min-width:44px;min-height:44px;color:#bfd3d5;border-bottom:1px solid #496167;font: .7rem var(--mono);text-decoration:none}
+.mission-steps a[aria-current=true],.mission-steps a:is(:hover,:focus-visible) {color:#ffe0aa;border-color:currentColor}
+.risk-scale { display: inline-block; width: 45px; height: 7px; background: linear-gradient(90deg,#ffffcc,#fd8d3c,#800026); }
+@media (max-width: 760px), (max-height: 550px) {
+  .yld.project { flex-direction: column; gap: 8px; }
+  .yld .ground-pass { flex: none; width: min(86vw, 440px); }
+  .yld .map-window { height: 24vh; aspect-ratio: auto; }
+  .yld .map-window img { object-fit: cover; }
+  .yld .pdesc, .yld .pstack { display: none; }
+}
 
 .card {
   width: min(32rem, 84vw);

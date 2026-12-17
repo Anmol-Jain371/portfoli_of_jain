@@ -7,6 +7,8 @@
 <meta name="description" content="Anmol Jain P — AI/ML and fullstack engineer, Bengaluru. Résumé, projects, experience." />
 <meta name="theme-color" content="#04060a" />
 <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="stylesheet" href="studies.css">
+<script defer src="studies.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Instrument+Serif:ital@1&family=Space+Grotesk:wght@300;400;500;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
@@ -325,7 +327,7 @@
 <body>
 
 <header class="r-top">
-  <a href="index.html">&larr; back to the film</a>
+  <a href="index.html?film=1">&larr; play the film</a>
   <p class="r-k">dossier · anmol jain p</p>
 </header>
 
@@ -368,6 +370,10 @@
 
   <section>
     <h2 class="r-h">projects</h2>
+    <nav class="mission-index" aria-label="Project archive">
+      <a href="#yld">01 / Satellite ML</a><a href="#sentinelx">02 / Security</a>
+      <a href="#visionguard">03 / Vision</a><a href="#analyzer">04 / Cloud</a>
+    </nav>
     <div class="rpgrid">
 
       <article class="rp" id="yld">
@@ -375,7 +381,25 @@
         <h3>Spotting YLD from Space</h3>
         <p>Satellite arecanut mapping and early Yellow Leaf Disease detection for an ISRO / NRSC project across Sringeri and Sulya taluks, Karnataka — processing 10m Sentinel-2 and radar imagery to map 37,400+ hectares of plantation.</p>
         <p>Random Forest, SVM and AdaBoost models built on red-edge spectral indices for early detection and next-month canopy health forecasting, with a 13.2% error reduction over baselines.</p>
-        <div class="nums"><span><b>R² 0.783</b></span><span><b>95%</b> confidence</span><span><b>−13.2%</b> error</span></div>
+        <div class="nums"><span><b>R² 0.783</b></span><span><b>−13.2%</b> error against baseline</span></div>
+        <figure class="observatory">
+          <div class="map-controls"><label>Satellite view <select id="bands"><option value="">True colour</option><option value="-nir">Colour infrared</option></select></label>
+            <label><input type="checkbox" id="town" checked> Town marker</label></div>
+          <div class="tile">
+            <img loading="lazy" width="856" height="642" src="imagery/20250214.webp" alt="Sringeri region on 14 February">
+            <img loading="lazy" width="856" height="642" src="imagery/20250306.webp" alt="Sringeri region on 6 March">
+            <span class="town">● Sringeri</span><span class="divider"></span>
+          </div>
+          <div class="dates"><span>14 FEB 2025</span><span>06 MAR 2025</span></div>
+          <label class="swipe">Compare acquisition dates <input id="comparison" type="range" value="50" aria-label="Share of February image shown"></label>
+          <figcaption><strong id="interpretation">True colour combines red, green and blue reflectance.</strong>
+          These images show changes in surface appearance. Disease attribution requires field observations.
+          The frame covers 75.15–75.35° E and 13.35–13.50° N. North is up.
+          Contains modified Copernicus Sentinel data 2025.
+          <a href="https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_43PEQ_20250214_0_L2A">February scene</a> ·
+          <a href="https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_43PEQ_20250306_0_L2A">March scene</a> ·
+          <a href="https://github.com/Anmol-Jain371/YLD/blob/main/docs/Copy%20of%20Areca%20Nut.ipynb">Project notebook</a>.</figcaption>
+        </figure>
         <p class="stack">Python · Sentinel-2 · Random Forest · SVM · AdaBoost</p>
       </article>
 
@@ -386,6 +410,10 @@
         <p>The Chromium Manifest V3 extension intercepts paste and form-submit events, warns the user and can redact automatically before sensitive data reaches external sites or AI tools.</p>
         <div class="nums"><span><b>98%</b> recall</span><span><b>90.7%</b> precision</span><span><b>94.2%</b> F1</span></div>
         <p class="stack">Chromium MV3 · JavaScript · Entropy Analysis · ML</p>
+        <div class="experiment-redact"><h4>Inspect a paste</h4><p>A local example of one email-redaction rule.</p>
+          <label>Sample text <input id="paste-sample" value="Send the report to pilot@example.org"></label>
+          <output id="redacted" aria-live="polite"></output>
+          <a href="https://github.com/Anmol-Jain371/Sentinal-The-Ai-filter-extension">Extension source and demo ↗</a></div>
       </article>
 
       <article class="rp" id="visionguard">
@@ -395,6 +423,9 @@
         <p>Image processing was optimised with an MD5-hashed caching layer inside an asynchronous FastAPI backend, cutting repeated scan latency from 1.5s to under 5ms.</p>
         <div class="nums"><span><b>95%</b> accuracy</span><span><b>1.5s → &lt;5ms</b> repeat scans</span></div>
         <p class="stack">PyTorch · YOLOv8 · MediaPipe · MobileNetV3 · FastAPI</p>
+        <div class="experiment-cache"><h4>Trace a repeat scan</h4><p>Step through an illustrated request for the same frame twice.</p>
+          <ol class="trace"><li>Fingerprint</li><li>Detect &amp; classify</li><li>Store result</li></ol>
+          <button id="scan">Scan frame A</button> <output id="scan-result" aria-live="polite">Ready for first request.</output></div>
       </article>
 
       <article class="rp" id="analyzer">
@@ -404,6 +435,10 @@
         <p>A multi-format document parser built on SpaCy and Amazon Bedrock automates capability evaluation and reduces manual screening effort by 75%.</p>
         <div class="nums"><span><b>−85%</b> latency</span><span><b>−75%</b> manual effort</span></div>
         <p class="stack">AWS Lambda · SQS · Bedrock · SpaCy · Terraform</p>
+        <div class="experiment-queue"><h4>Follow a document</h4><p>Explore the stages of the screening pipeline.</p>
+          <div class="stages"><button data-stage="0" aria-pressed="true">01 Ingest</button><button data-stage="1" aria-pressed="false">02 Queue</button><button data-stage="2" aria-pressed="false">03 Process</button></div>
+          <output id="job-stage" aria-live="polite">A document enters the pipeline as a job.</output>
+          <a href="https://github.com/Anmol-Jain371/cloud-skill-lab">Related cloud implementation ↗</a></div>
       </article>
 
     </div>
@@ -452,7 +487,7 @@
 
 <footer class="r-foot">
   <span>Anmol Jain P · Bengaluru</span>
-  <span><a href="index.html">return to the film &rarr;</a></span>
+  <span><a href="index.html?film=1">return to the film &rarr;</a></span>
 </footer>
 
 </body>
