@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Anmol Jain P — AI/ML &amp; full-stack engineering</title>
+  <meta name="description" content="Explore Anmol Jain P’s work in satellite research, computer vision, browser privacy and cloud engineering.">
+  <meta name="theme-color" content="#070e20">
+  <meta property="og:title" content="Anmol Jain P — Orbital Studies">
+  <meta property="og:description" content="Four instruments for exploring my AI/ML and full-stack projects.">
+  <meta property="og:image" content="imagery/atlas-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="arrival.css">
+  <script>
+    if (!location.hash && !new URLSearchParams(location.search).has('film') &&
+        performance.getEntriesByType('navigation')[0]?.type !== 'back_forward' &&
+        !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.setAttribute('data-launch-pending','');
+      setTimeout(() => document.documentElement.removeAttribute('data-launch-pending'), 6000);
+    }
+  </script>
+  <script type="module" src="atlas.js"></script>
+</head>
+<body>
+  <dialog id="arrival" aria-label="Anmol Jain P, portfolio introduction">
+    <div class="arrival-space">
+      <div class="earth-still"></div><canvas id="earth-film" aria-hidden="true"></canvas>
+    </div>
+    <div class="flyby" aria-hidden="true"></div>
+    <div class="arrival-shade"></div>
+    <div class="acquisition">
+      <p>Acquiring orbit</p>
+      <canvas id="orbit-trace" aria-hidden="true" width="800" height="230"></canvas>
+      <div class="load-track"><progress max="100" value="0" aria-label="Opening scene readiness"></progress></div>
+      <div class="load-note"><span id="load-detail">Preparing scene</span><span id="load-number">0%</span></div>
+    </div>
+    <div class="arrival-titles" aria-hidden="true">
+      <div class="film-type" id="title-name"><p>Bengaluru, India</p><strong>Anmol <em>Jain.</em></strong></div>
+      <div class="film-type" id="title-role"><p>AI/ML &amp; full-stack engineering</p><strong>From orbit<br>to <em>Earth.</em></strong><span>Studying the health of arecanut plantations from space.</span></div>
+    </div>
+    <div class="film-controls"><span id="shot-caption">Flight introduction</span><button type="button" id="skip-arrival" autofocus>Skip intro <span aria-hidden="true">↗</span></button></div>
+  </dialog>
+  <script>
+    document.getElementById('skip-arrival').addEventListener('click', () => {
+      document.documentElement.removeAttribute('data-launch-pending');
+    });
+  </script>
+  <a class="skip" href="#work">Skip to selected work</a>
+  <header class="mast"><a class="brand" href="./" aria-label="Anmol Jain P, home"><i aria-hidden="true">a<span>j</span>.</i> Anmol Jain P</a>
+    <nav aria-label="Main"><a href="#work">Work</a><a href="resume.html">Résumé</a><a href="#contact">Contact ↘</a></nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="name">
+      <div class="intro">
+        <p class="eyebrow location"><span></span> Bengaluru, India</p>
+        <h1 id="name">Anmol<br><em>Jain</em><span>.</span></h1>
+        <p class="role">AI/ML &amp; full-stack engineer.</p>
+        <p class="bio">I build tools that read the world, from satellite images of arecanut plantations to the text we paste into a browser.</p>
+        <div class="intro-links"><a class="work-link" href="#work">Selected work <span>↓</span></a><button id="replay-arrival" type="button" hidden>↺ Replay intro</button></div>
+      </div>
+      <div class="exhibit" aria-label="Interactive instrument collection">
+        <div class="stage">
+          <div class="orbital-orbit orbit-a"></div><div class="orbital-orbit orbit-b"></div>
+          <img class="poster" src="imagery/instrument-1.webp" alt="" width="900" height="680">
+          <canvas id="instrument" aria-label="Drag to turn the instrument. Use the arrow keys to rotate, or use the project links below." tabindex="0"></canvas>
+          <div class="stations" hidden aria-label="Choose a project to fly to"></div>
+          <span class="axis axis-n">+</span><span class="axis axis-s">+</span>
+        </div>
+        <div class="plate-caption"><span class="fig">FIG. <b id="fig">01</b> / 04</span><span id="handling">Instrument collection</span></div>
+        <div class="scene-tools" hidden>
+          <button id="overview" aria-pressed="false">Orbital map</button>
+          <button id="inspect" aria-pressed="false">Articulate</button>
+          <button id="pause" aria-pressed="false">Pause rotation</button>
+        </div>
+        <div class="exhibit-bar">
+          <div aria-live="polite" aria-atomic="true"><p class="eyebrow" id="object-type">Earth observation</p>
+            <a id="object-link" class="object-title" href="resume.html#yld">Spotting YLD from Space <small>↗</small></a></div>
+          <div class="transport" hidden><button id="prev" aria-label="Previous instrument">←</button><button id="next" aria-label="Next instrument">→</button></div>
+        </div>
+      </div>
+    </section>
+    <section id="work" class="work">
+      <div class="section-head"><h2>Selected <em>work.</em></h2><span class="eyebrow">Project index / 01—04</span></div>
+      <div class="works-layout"><ol class="work-list">
+        <li><a href="resume.html#yld" data-id="yld"><span>01</span><div><small>Earth observation</small><h3>Spotting YLD from Space</h3></div><i>↗</i></a></li>
+        <li><a href="resume.html#sentinelx" data-id="sentinelx"><span>02</span><div><small>Browser privacy</small><h3>SentinelX</h3></div><i>↗</i></a></li>
+        <li><a href="resume.html#visionguard" data-id="visionguard"><span>03</span><div><small>Computer vision</small><h3>VisionGuard</h3></div><i>↗</i></a></li>
+        <li><a href="resume.html#analyzer" data-id="analyzer"><span>04</span><div><small>Cloud engineering</small><h3>Portfolio Analyzer</h3></div><i>↗</i></a></li>
+      </ol>
+      <figure class="work-preview"><div class="preview-field"><img src="imagery/20250214.webp" alt="Sentinel-2 view over Sringeri" width="856" height="642" loading="lazy"><span class="crosshair" aria-hidden="true"></span></div>
+        <figcaption><span id="preview-caption">Sringeri · Sentinel-2 · 14 Feb 2025</span><span id="preview-index">01 / 04</span></figcaption>
+      </figure></div>
+    </section>
+  </main>
+  <footer id="contact"><p class="eyebrow">Contact</p><h2>Get in <em>touch.</em></h2>
+    <a class="email" href="mailto:anmoljain277353@gmail.com">anmoljain277353@gmail.com ↗</a>
+    <nav aria-label="More from Anmol"><a href="resume.html">Résumé</a><a href="https://github.com/Anmol-Jain371">GitHub ↗</a><a href="https://linkedin.com/in/anmol-jain08">LinkedIn ↗</a><a href="film.html?film=1">Space film ↗</a></nav>
+  </footer>
+</body>
+</html>

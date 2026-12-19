@@ -1,0 +1,18 @@
+#loader {display:none;background:#030611}
+.flight-loading #loader {display:flex}
+.flight-loading #content,.flight-loading #main-header {opacity:0}
+.signature {font:800 2rem/1 "Oswald Variable",sans-serif;letter-spacing:-.08em}
+.signature span {color:#9cb8e1}
+.study-link {display:inline-block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}
+section > .container .grid > .study-link {align-self:end;justify-self:start}
+#contacts h2 {font-size:clamp(2.4rem,8vw,8rem)}
+:focus-visible {outline:2px solid #a7c9ff;outline-offset:5px}
+.flight-static #cursor {display:none}
+.flight-static *,html:not(.flight-loading) a {cursor:auto!important}
+.flight-static #smooth-wrapper {height:auto!important;position:relative!important;overflow:hidden!important}
+.flight-static #smooth-content {transform:none!important}
+.flight-static #home {background:linear-gradient(90deg,#02050ed9,transparent),url('/imagery/orbital-dawn.webp') center/cover}
+#navbar-hamburger[aria-hidden="false"] {opacity:1!important;visibility:visible!important}
+#navbar-hamburger[aria-hidden="false"] li {opacity:1!important;visibility:visible!important;transform:none!important}
+.flight-static #navbar-hamburger {background:#060914}
+@media(max-width:700px){#contacts h2{white-space:normal}#home .subtitle{max-width:23ch}}

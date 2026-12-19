@@ -20,6 +20,7 @@ from PIL import Image
 root = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser()
 parser.add_argument('--url')
+parser.add_argument('--flight', action='store_true')
 parser.add_argument('--posters', action='store_true')
 parser.add_argument('--opening-art', action='store_true')
 parser.add_argument('--shots', type=Path, default=Path(tempfile.gettempdir())/'anmol-atlas-qa')
@@ -73,6 +74,8 @@ def until(condition, timeout=20):
     raise AssertionError((condition,js('[location.href,document.readyState,document.body?.innerText.slice(0,220)]')))
 
 def visit(path, condition):
+    if not path or path.startswith(('#','?')):
+        path = 'atlas.html' + path
     call('Page.navigate',url=urljoin(base,path))
     until(condition)
 
@@ -101,6 +104,28 @@ try:
     call('Network.enable')
     call('Page.enable')
     call('Emulation.setDeviceMetricsOverride',width=1440,height=900,deviceScaleFactor=1,mobile=False)
+    if args.flight:
+        visit('index.html', "document.documentElement.dataset.sceneReady === 'true'")
+        until("getComputedStyle(document.querySelector('#loader')).visibility==='hidden' && getComputedStyle(document.querySelector('#main-title')).opacity==='1'")
+        first=screenshot('flight-home')
+        time.sleep(.8)
+        second=screenshot('flight-home-motion')
+        assert first.read_bytes()!=second.read_bytes()
+        js('window.scrollTo(0, innerHeight * 3)')
+        time.sleep(1.5)
+        screenshot('flight-scroll')
+        assert js("document.querySelectorAll('#expertise h3 a').length===4")
+        js("document.querySelector('#expertise h3 a').click()")
+        until("!!document.querySelector('#yld.current')")
+        call('Emulation.setDeviceMetricsOverride',width=390,height=844,deviceScaleFactor=1,mobile=True)
+        call('Emulation.setEmulatedMedia',features=[dict(name='prefers-reduced-motion',value='reduce')])
+        visit('index.html',"document.documentElement.classList.contains('flight-static')")
+        click('[aria-controls="navbar-hamburger"]')
+        assert js("document.querySelector('#navbar-hamburger').getAttribute('aria-hidden')==='false'")
+        screenshot('flight-mobile')
+        assert not errors,errors
+        print('Verified desktop particle reveal, changing frames, scroll, project navigation and mobile reduced-motion menu.')
+        raise SystemExit(0)
     if args.opening_art:
         visit('resume.html',"!!document.querySelector('.r-head')")
         data=js("""(async()=>{
