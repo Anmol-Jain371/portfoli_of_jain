@@ -21,10 +21,11 @@ root = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser()
 parser.add_argument('--url')
 parser.add_argument('--posters', action='store_true')
+parser.add_argument('--opening-art', action='store_true')
 parser.add_argument('--shots', type=Path, default=Path(tempfile.gettempdir())/'anmol-atlas-qa')
 args = parser.parse_args()
 args.shots.mkdir(parents=True, exist_ok=True)
-if args.url and args.posters:
+if args.url and (args.posters or args.opening_art):
     parser.error('Generate poster art from the local checkout.')
 
 class Site(SimpleHTTPRequestHandler):
@@ -87,7 +88,7 @@ def screenshot(name):
     path.write_bytes(base64.b64decode(data))
     return path
 
-ready="document.querySelector('.exhibit.interactive') !== null"
+ready="!!document.querySelector('.exhibit.interactive') && !document.querySelector('#arrival').open && !document.documentElement.hasAttribute('data-launch-pending')"
 try:
     marker=Path(profile)/'DevToolsActivePort'
     for _ in range(120):
@@ -100,7 +101,35 @@ try:
     call('Network.enable')
     call('Page.enable')
     call('Emulation.setDeviceMetricsOverride',width=1440,height=900,deviceScaleFactor=1,mobile=False)
-    visit('',ready)
+    if args.opening_art:
+        visit('resume.html',"!!document.querySelector('.r-head')")
+        data=js("""(async()=>{
+          const {makeEarthPass}=await import('./earth-pass.js');
+          const im=new Image();im.src='imagery/earth-blue-marble.webp';await im.decode();
+          const c=document.createElement('canvas'),world=makeEarthPass(c,im);
+          world.draw(2.4,.32);const encoded=c.toDataURL();world.dispose();return encoded.split(',')[1];
+        })()""")
+        Image.open(io.BytesIO(base64.b64decode(data))).convert('RGB').save(root/'imagery'/'orbital-dawn.webp',quality=88,method=6)
+    visit('',"document.querySelector('#arrival')?.open && document.querySelector('#arrival').dataset.shot==='loading'")
+    time.sleep(.30)
+    screenshot('intro-loader')
+    until("document.querySelector('#arrival').dataset.shot==='sunrise'")
+    assert js("document.querySelector('progress').value") == 100
+    time.sleep(1.45)
+    screenshot('intro-sunrise')
+    until("document.querySelector('#arrival').dataset.shot==='flyby' && !!document.querySelector('.flyby #instrument')")
+    time.sleep(2.2)
+    screenshot('intro-flyby')
+    intro_intervals=js("""new Promise(resolve=>{const d=[];let last=0;function frame(t){
+      if(last)d.push(t-last);last=t;if(d.length<45)requestAnimationFrame(frame);
+      else {d.sort((a,b)=>a-b);resolve([d[22],d[42]])}}requestAnimationFrame(frame)})""")
+    print('Flyby frame intervals (median, p95 ms)',intro_intervals,flush=True)
+    until(ready)
+    assert js("!!document.querySelector('.stage #instrument')")
+    click('#replay-arrival')
+    until("document.querySelector('#arrival').open")
+    click('#skip-arrival')
+    until(ready)
     if args.posters:
         # Render the same models against transparency for users in the lightweight quality tier.
         js("""document.body.replaceChildren();document.body.removeAttribute('class');
@@ -117,7 +146,7 @@ try:
         errors.clear()
         visit('',ready)
     desktop=screenshot('desktop')
-    if args.posters:
+    if args.posters or args.opening_art:
         Image.open(desktop).convert('RGB').resize((1200,750)).save(root/'imagery'/'atlas-cover.jpg',quality=88)
     click('#overview')
     until("!document.querySelector('.stations').hidden")
@@ -160,7 +189,8 @@ try:
     until("parseFloat(getComputedStyle(document.querySelector('.project-section')).opacity)===1")
     time.sleep(.55)
     screenshot('yld')
-    visit('',ready)
+    visit('#work',ready)
+    js("window.scrollTo({top:0,behavior:'instant'})")
     metrics=js("""new Promise(resolve=>{const gaps=[];let previous=0;
       function sample(t){if(previous)gaps.push(t-previous);previous=t;if(gaps.length<100)requestAnimationFrame(sample);
         else{gaps.sort((a,b)=>a-b);resolve([gaps[49],gaps[94]])}} requestAnimationFrame(sample)})""")
@@ -168,6 +198,11 @@ try:
     call('Emulation.setDeviceMetricsOverride',width=390,height=844,deviceScaleFactor=1,mobile=True)
     call('Emulation.setTouchEmulationEnabled',enabled=True)
     visit('',"document.querySelector('#instrument')?.hidden && !document.querySelector('.transport').hidden")
+    until("document.querySelector('#arrival').open && document.querySelector('#arrival').dataset.shot==='flyby'")
+    screenshot('intro-mobile')
+    call('Input.dispatchKeyEvent',type='keyDown',key='Escape',code='Escape',windowsVirtualKeyCode=27)
+    call('Input.dispatchKeyEvent',type='keyUp',key='Escape',code='Escape',windowsVirtualKeyCode=27)
+    until("!document.querySelector('#arrival').open")
     js("document.querySelector('#next').click()")
     until("document.querySelector('.poster').naturalWidth>0 && document.querySelector('#fig').textContent==='02'")
     assert js('document.documentElement.scrollWidth<=innerWidth')
@@ -185,7 +220,7 @@ try:
     call('Emulation.setEmulatedMedia',features=[])
     call('Page.addScriptToEvaluateOnNewDocument',source="""const originalContext=HTMLCanvasElement.prototype.getContext;
       HTMLCanvasElement.prototype.getContext=function(type,...rest){return type==='webgl'?null:originalContext.call(this,type,...rest)}""")
-    visit('',"!!document.querySelector('#instrument')?.hidden && !document.querySelector('.transport').hidden")
+    visit('?graphics-check=1#name',"!!document.querySelector('#instrument')?.hidden && !document.querySelector('.transport').hidden && document.querySelector('#fig').textContent==='01'")
     js("document.querySelector('#next').click()")
     until("document.querySelector('.poster').naturalWidth>0 && document.querySelector('#fig').textContent==='02'")
     assert not errors,errors

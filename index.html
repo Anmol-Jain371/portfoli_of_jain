@@ -5,16 +5,48 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Anmol Jain P — AI/ML &amp; full-stack engineering</title>
   <meta name="description" content="Explore Anmol Jain P’s work in satellite research, computer vision, browser privacy and cloud engineering.">
-  <meta name="theme-color" content="#eeeae1">
+  <meta name="theme-color" content="#070e20">
   <meta property="og:title" content="Anmol Jain P — Orbital Studies">
   <meta property="og:description" content="Four instruments for exploring my AI/ML and full-stack projects.">
   <meta property="og:image" content="imagery/atlas-cover.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg">
   <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="arrival.css">
+  <script>
+    if (!location.hash && !new URLSearchParams(location.search).has('film') &&
+        performance.getEntriesByType('navigation')[0]?.type !== 'back_forward' &&
+        !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.setAttribute('data-launch-pending','');
+      setTimeout(() => document.documentElement.removeAttribute('data-launch-pending'), 6000);
+    }
+  </script>
   <script type="module" src="atlas.js"></script>
 </head>
 <body>
+  <dialog id="arrival" aria-label="Anmol Jain P, portfolio introduction">
+    <div class="arrival-space">
+      <div class="earth-still"></div><canvas id="earth-film" aria-hidden="true"></canvas>
+    </div>
+    <div class="flyby" aria-hidden="true"></div>
+    <div class="arrival-shade"></div>
+    <div class="acquisition">
+      <p>Acquiring orbit</p>
+      <canvas id="orbit-trace" aria-hidden="true" width="800" height="230"></canvas>
+      <div class="load-track"><progress max="100" value="0" aria-label="Opening scene readiness"></progress></div>
+      <div class="load-note"><span id="load-detail">Preparing scene</span><span id="load-number">0%</span></div>
+    </div>
+    <div class="arrival-titles" aria-hidden="true">
+      <div class="film-type" id="title-name"><p>Bengaluru, India</p><strong>Anmol <em>Jain.</em></strong></div>
+      <div class="film-type" id="title-role"><p>AI/ML &amp; full-stack engineering</p><strong>From orbit<br>to <em>Earth.</em></strong><span>Studying the health of arecanut plantations from space.</span></div>
+    </div>
+    <div class="film-controls"><span id="shot-caption">Flight introduction</span><button type="button" id="skip-arrival" autofocus>Skip intro <span aria-hidden="true">↗</span></button></div>
+  </dialog>
+  <script>
+    document.getElementById('skip-arrival').addEventListener('click', () => {
+      document.documentElement.removeAttribute('data-launch-pending');
+    });
+  </script>
   <a class="skip" href="#work">Skip to selected work</a>
   <header class="mast"><a class="brand" href="./" aria-label="Anmol Jain P, home"><i aria-hidden="true">a<span>j</span>.</i> Anmol Jain P</a>
     <nav aria-label="Main"><a href="#work">Work</a><a href="resume.html">Résumé</a><a href="#contact">Contact ↘</a></nav>
@@ -26,7 +58,7 @@
         <h1 id="name">Anmol<br><em>Jain</em><span>.</span></h1>
         <p class="role">AI/ML &amp; full-stack engineer.</p>
         <p class="bio">I build tools that read the world, from satellite images of arecanut plantations to the text we paste into a browser.</p>
-        <a class="work-link" href="#work">Selected work <span>↓</span></a>
+        <div class="intro-links"><a class="work-link" href="#work">Selected work <span>↓</span></a><button id="replay-arrival" type="button" hidden>↺ Replay intro</button></div>
       </div>
       <div class="exhibit" aria-label="Interactive instrument collection">
         <div class="stage">

@@ -87,7 +87,26 @@ async function start() {
 }
 // Re-evaluate the quality tier when the user changes their motion or device settings.
 for(const preference of [light,reduced]) preference.addEventListener('change',start);
-select(0);start();
+select(0);
+const exhibitReady=start();
+const replay=document.querySelector('#replay-arrival');
+replay.hidden=false;
+let openingModule;
+async function openArrival(automatic) {
+  openingModule??=import('./arrival.js');
+  try {
+    const {playArrival}=await openingModule;
+    if(automatic && !document.documentElement.hasAttribute('data-launch-pending'))return;
+    if(!automatic)select(0);
+    await playArrival({exhibitReady,getScene:()=>scene,canvas,replay,automatic});
+  }catch(error){
+    document.documentElement.removeAttribute('data-launch-pending');
+    document.querySelector('#arrival').close();
+    console.warn('Opening unavailable',error);
+  }
+}
+replay.onclick=()=>openArrival(false);
+if(document.documentElement.hasAttribute('data-launch-pending'))openArrival(true);
 
 const captions=['Sringeri · Sentinel-2 · 14 Feb 2025','Layered filter · instrument illustration','Optical barrel · instrument illustration','Relay stack · instrument illustration'];
 function preview(i) {

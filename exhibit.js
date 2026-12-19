@@ -7,11 +7,14 @@ uniform vec2 viewport, angles;
 uniform float roll, assembly, kind, zoom;
 uniform vec3 offset;
 uniform vec2 bearing;
+uniform mediump float assemblyScan, pointPass;
 varying vec3 n, rgb, localPos, eye;
 mat2 turn(float a){return mat2(cos(a),sin(a),-sin(a),cos(a));}
 void main(){
   vec3 p=pos;
   vec3 norm=normal;
+  float grain=fract(sin(dot(pos,vec3(83.1,21.7,54.3)))*4375.5);
+  p+=pointPass*(1.-assemblyScan)*vec3(grain-.5,fract(grain*17.)-.5,fract(grain*31.)-.5)*.85;
   if(kind<0.5 && part>0.5){
     float pivot=part<1.5?0.9:-0.9;
     float angle=(part<1.5?1.0:-1.0)*assembly*0.68;
@@ -30,12 +33,20 @@ void main(){
   float scale=min(viewport.x/6.65, viewport.y/4.55);
   float depth=8.4-p.z;
   gl_Position=vec4(p.xy*16.8*scale/viewport,depth*0.58-3.0,depth);
+  gl_PointSize=1.35+grain*1.25;
   n=norm; rgb=pigment; localPos=pos; eye=vec3(0.,0.,8.4)-p;
 }`;
 const fragmentSource = `
 precision mediump float;
 varying vec3 n,rgb,localPos,eye;
+uniform mediump float assemblyScan, pointPass;
 void main(){
+  float edgeX=mix(-3.2,3.2,assemblyScan);
+  if(pointPass>.5){
+    if(localPos.x<edgeX-.08 || length(gl_PointCoord-.5)>.5)discard;
+    gl_FragColor=vec4(mix(vec3(.31,.63,1.),vec3(.95,.81,.53),rgb.r),1.);return;
+  }
+  if(localPos.x>edgeX)discard;
   vec3 N=normalize(n), V=normalize(eye);
   if(dot(N,V)<0.) N=-N;
   vec3 L=normalize(vec3(-.55,.82,.63));
@@ -45,6 +56,7 @@ void main(){
   float edge=pow(1.-max(dot(N,V),0.),3.);
   float brushing=.014*sin(localPos.x*245.+localPos.z*62.);
   vec3 color=rgb*(.48+.50*diffuse+brushing)+vec3(1.,.94,.82)*(.32*spec+.095*edge);
+  color+=vec3(.38,.68,1.)*(1.-smoothstep(0.,.12,abs(localPos.x-edgeX)));
   gl_FragColor=vec4(color,1.);
 }`;
 
@@ -66,7 +78,7 @@ export function mountExhibit(canvas,onUnavailable,onProject=()=>{}) {
   if(!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
   gl.useProgram(program);
   const attributes=['pos','normal','pigment','part'].map(name=>gl.getAttribLocation(program,name));
-  const uniforms=Object.fromEntries(['viewport','angles','roll','assembly','kind','zoom','offset','bearing'].map(k=>[k,gl.getUniformLocation(program,k)]));
+  const uniforms=Object.fromEntries(['viewport','angles','roll','assembly','kind','zoom','offset','bearing','assemblyScan','pointPass'].map(k=>[k,gl.getUniformLocation(program,k)]));
   const meshes=new Map();
   const overviewYaw=[-.34,.55,.28,.55];
   const stations=[[-7,.4,2],[-2,.8,-7],[7,-.1,-2],[2,-.7,7]];
@@ -75,7 +87,7 @@ export function mountExhibit(canvas,onUnavailable,onProject=()=>{}) {
   let map=false, bearing=0, targetBearing=0, elevation=0, zoom=1;
   const center=[...stations[0]];
   let pointer=null, clock=0, slow=0, resolution=Math.min(devicePixelRatio,1.75);
-  let assembly=0, inspecting=false, gaze=0, targetGaze=0;
+  let assembly=0, inspecting=false, gaze=0, targetGaze=0, filmRoll=null,scan=1;
   function resize() {
     canvas.width=Math.max(1,Math.round(canvas.clientWidth*resolution));
     canvas.height=Math.max(1,Math.round(canvas.clientHeight*resolution));
@@ -96,13 +108,19 @@ export function mountExhibit(canvas,onUnavailable,onProject=()=>{}) {
       gl.vertexAttribPointer(loc,i===3?1:3,gl.FLOAT,false,40,i*12);
     });
     gl.uniform2f(uniforms.angles,rendered===selected?yaw+gaze:overviewYaw[rendered],pitch);
-    gl.uniform1f(uniforms.roll,-.19+Math.sin(clock*.33)*.024);
+    gl.uniform1f(uniforms.roll,filmRoll??(-.19+Math.sin(clock*.33)*.024));
     gl.uniform3fv(uniforms.offset,stations[rendered].map((v,i)=>v-center[i]));
     gl.uniform2f(uniforms.bearing,bearing,elevation);
     gl.uniform1f(uniforms.zoom,zoom);
     gl.uniform1f(uniforms.kind,rendered);
     gl.uniform1f(uniforms.assembly,rendered===selected?assembly:0);
+    gl.uniform1f(uniforms.assemblyScan,scan);
+    gl.uniform1f(uniforms.pointPass,0);
     gl.drawArrays(gl.TRIANGLES,0,mesh.count);
+    if(scan<1){
+      gl.uniform1f(uniforms.pointPass,1);
+      gl.drawArrays(gl.POINTS,0,mesh.count);
+    }
   }
   function draw() {
     gl.clearColor(0,0,0,0);
@@ -144,7 +162,7 @@ export function mountExhibit(canvas,onUnavailable,onProject=()=>{}) {
       Math.abs(yaw-targetYaw)+Math.abs(pitch-targetPitch)+Math.abs(assembly-Number(inspecting))+Math.abs(targetGaze-gaze)>.003) wake();
   }
   function wake() {
-    if(!lost && visible && !document.hidden && !frame) frame=requestAnimationFrame(tick);
+    if(!lost && visible && !document.hidden && !frame && filmRoll===null) frame=requestAnimationFrame(tick);
   }
   function suspend() {cancelAnimationFrame(frame);frame=previous=0;}
   const resizeObserver=new ResizeObserver(()=>{resize();wake();});
@@ -186,6 +204,13 @@ export function mountExhibit(canvas,onUnavailable,onProject=()=>{}) {
   });
   resize();draw();wake();
   return {
+    filmPose(angle,tilt,roll,fold,reveal){
+      if(lost)return;
+      suspend();selected=0;map=false;zoom=1;bearing=elevation=gaze=targetGaze=0;
+      center.splice(0,3,...stations[0]);
+      yaw=targetYaw=angle;pitch=targetPitch=tilt;filmRoll=roll;assembly=fold;scan=reveal;draw();
+    },
+    endFilm(){filmRoll=null;scan=1;resize();wake();},
     select(index){selected=index;map=false;targetYaw=overviewYaw[index];targetPitch=.62;wake();},
     overview(value){map=value;wake();},
     inspect(value){inspecting=value;wake();},

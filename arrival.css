@@ -1,0 +1,47 @@
+/* The dialog is transparent during docking so the same spacecraft can land in the hero. */
+:root {scrollbar-gutter:stable}
+html:has(#arrival[open]),html[data-launch-pending] {overflow:hidden}
+body {background:radial-gradient(ellipse at 83% 12%,#10213b 0%,transparent 43rem),var(--paper)}
+.mast,.hero,footer {position:relative}
+.hero {isolation:isolate}
+.hero:before {content:"";position:absolute;inset:0;z-index:-1;opacity:.30;pointer-events:none;background:url('imagery/orbital-dawn.webp') center 53% / cover;mask-image:linear-gradient(transparent,#000 38%,#000 76%,transparent)}
+.stage:before {opacity:.68}
+.brand i span {color:#315b8e}
+.intro-links {display:flex;gap:1.4rem;align-items:center;flex-wrap:wrap}
+#replay-arrival {border:0;background:none;color:#bed6ed;padding:.55rem 0;font-size:.8rem}
+#replay-arrival:hover {text-decoration:underline;text-underline-offset:.3em}
+#arrival {position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;background:transparent;color:#eff6ff}
+#arrival::backdrop {background:transparent}
+[data-launch-pending] #arrival {display:block;z-index:20}
+.arrival-space,.arrival-shade,.arrival-titles,.earth-still,#earth-film {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.arrival-space {background:#050c1b}
+.earth-still {background:#060f20 url('imagery/orbital-dawn.webp') center / cover no-repeat;transform:scale(1.02)}
+.arrival-shade {background:linear-gradient(90deg,rgba(2,6,17,.53),transparent 62%);opacity:0}
+.flyby {position:absolute;top:0;left:0;pointer-events:none;transform-origin:0 0;will-change:transform;opacity:0}
+.flyby #instrument,.flyby img {display:block;width:100%;height:100%;opacity:1;pointer-events:none;object-fit:contain}
+.film-controls {position:absolute;left:var(--gutter);right:var(--gutter);bottom:max(1.4rem,4.5svh);display:flex;justify-content:space-between;align-items:center;border-top:1px solid #a8c6ed42;padding-top:.65rem;color:#c3d7ed;font:normal .71rem/1.4 var(--mono);letter-spacing:.08em}
+.film-controls button {color:inherit;font:inherit;background:#081020a6;border:1px solid #91accc70;padding:.75rem 1rem;border-radius:2rem;letter-spacing:0}
+.film-controls button span {margin-left:.5rem}
+.film-controls button:hover {background:#cfe5fa;color:#081122}
+.acquisition {position:absolute;inset:0;display:grid;align-content:center;justify-content:center;text-align:center;background:radial-gradient(ellipse at 50% 51%,#132943,#060e1d 58%,#030915);gap:.5rem}
+.acquisition p,.film-type p {font:normal .75rem/1.5 var(--mono);text-transform:uppercase;letter-spacing:.19em;color:#bedaff}
+#orbit-trace {display:block;width:min(64vw,26rem);height:auto}
+.load-track {margin:.1rem 0}
+.load-track progress {display:block;appearance:none;width:100%;height:3px;border:0;background:#2d455c;color:#addaff;accent-color:#addaff}
+.load-track progress::-webkit-progress-bar {background:#2d455c}
+.load-track progress::-webkit-progress-value {background:#bfdef6}
+.load-track progress::-moz-progress-bar {background:#bfdef6}
+.load-note {display:flex;justify-content:space-between;gap:1rem;font:normal .7rem/1.5 var(--mono);color:#c7d9eb}
+.arrival-titles {display:grid;align-items:center}
+.film-type {position:absolute;left:var(--gutter);max-width:90%;opacity:0;will-change:transform,opacity}
+.film-type strong {display:block;font:500 clamp(4rem,8.8vw,10rem)/.94 Arial,sans-serif;letter-spacing:-.077em;margin:.16em 0}
+.film-type strong em {font-family:Georgia,serif;font-weight:400;letter-spacing:-.073em;color:#c8e6ff}
+.film-type>span {display:block;font-size:clamp(.95rem,1.15vw,1.25rem);max-width:31ch;line-height:1.4;color:#d8e6f7}
+#arrival[data-shot=loading] .arrival-space,[data-launch-pending] .arrival-space {visibility:hidden}
+@media(max-width:740px) {
+  .film-type {top:15%;max-width:92%}
+  .film-type strong {font-size:clamp(3.35rem,14vw,6.4rem)}
+  .film-type p,.film-controls {font-size:.64rem}
+  .earth-still {background-position:65% center}
+}
+@media(prefers-reduced-motion:reduce) {#replay-arrival {display:none}}
