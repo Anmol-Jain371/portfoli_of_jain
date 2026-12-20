@@ -26,7 +26,7 @@ vec3 openingEarth(vec3 sky, vec2 uv) {
   vec3 surface = texture2D(earthMap, mapUV).rgb;
   float sunlight = max(0.0, dot(normal, sun));
   vec3 planet = surface * (0.10 + 1.08 * sqrt(sunlight))
-              + air * pow(1.0 - normal.z, 4.0);
+              + air * pow(1.0 - normal.z, 3.6) + vec3(.75,.48,.22) * rimLight * pow(1.0-normal.z,9.0);
   float edge = 1.4 / (uResolution.y * radius);
   return mix(sky, mix(planet, backdrop, smoothstep(1.0-edge, 1.0+edge, d)), visibility);
 }`;

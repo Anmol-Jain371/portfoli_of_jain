@@ -116,7 +116,7 @@ void main(){
   gl_PointSize=pixelRatio*(1.40+1.35*scale);
   tone=clamp(scale*.58+role*.42,0.,1.);
   ink=mix(c,d,capture);
-  alpha=visibility*(.62+.38*scale)*mix(1.,.016+.70*step(.985,fract(role*173.31+scale*13.17)),scattered);
+  alpha=visibility*(.58+.30*scale+.12*smoothstep(-.7,.7,anchor.y-anchor.x*.35))*mix(1.,.016+.70*step(.985,fract(role*173.31+scale*13.17)),scattered);
 }`;
 export const missionFragment=`
 varying float tone;varying float alpha;
@@ -128,7 +128,7 @@ export function updateMission(material,time){
   const height=innerHeight;
   const centers=sections.map(s=>{const r=s.getBoundingClientRect();return (r.top+r.height*.5)/height-.5;});
   for(let i=0;i<sections.length;i++){
-    const reveal=Math.min(1,Math.max(0,(.84-centers[i])/.60));
+    const reveal=Math.min(1,Math.max(0,(.55-centers[i])/.39));
     const value=reveal.toFixed(3);
     if(sections[i].style.getPropertyValue('--entry')!==value)sections[i].style.setProperty('--entry',value);
   }

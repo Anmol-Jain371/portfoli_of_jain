@@ -33,3 +33,19 @@ if (['#name','#work','#contact'].includes(location.hash) || location.search.incl
   import('/_astro/flight-scene.js').catch(fallback);
   import('./portrait.js').then(module => module.mountPortrait()).catch(() => {});
 }
+
+document.querySelectorAll('.mission-nav').forEach(nav => {
+  nav.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const link = event.key === 'ArrowLeft' ? nav.firstElementChild :
+      event.key === 'ArrowRight' ? nav.lastElementChild : null;
+    if (!link) return;
+    event.preventDefault();
+    link.click();
+    const heading = document.querySelector(link.hash)?.querySelector('h2');
+    if (heading) {
+      heading.tabIndex = -1;
+      heading.focus({preventScroll:true});
+    }
+  });
+});

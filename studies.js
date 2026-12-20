@@ -79,3 +79,13 @@ document.querySelectorAll('[data-stage]').forEach(button => button.addEventListe
   document.querySelector('#job-stage').textContent = stageText[Number(button.dataset.stage)];
   document.querySelector('.pipeline-track').style.setProperty('--job-position',Number(button.dataset.stage)*50+'%');
 }));
+
+const inspection = document.querySelector('#inspection');
+const inspectionNotes = [
+  'YOLOv8 locates objects in the frame for inspection.',
+  'MediaPipe tracks landmark positions to describe the geometry of a detected subject.',
+  'MobileNetV3 classifies the frame for anomalies. This walkthrough illustrates the pipeline.'
+];
+inspection.addEventListener('change', () => {
+  document.querySelector('#inspection-result').textContent = inspectionNotes[inspection.selectedIndex];
+});

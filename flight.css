@@ -43,3 +43,11 @@ section > .container .grid > .study-link {align-self:end;justify-self:start}
 @media(prefers-reduced-motion:no-preference){
   .mission-copy h2 {transform:translateY(calc((1 - var(--entry,1))*1.1em));opacity:var(--entry,1)}
 }
+
+.enter-flight,.mission-nav a {display:inline-flex;align-items:center;min-height:44px}
+.enter-flight {margin-top:1.25rem;text-decoration:underline;text-underline-offset:.35em}
+.mission-nav {display:flex;gap:1.3rem;border-top:1px solid #ffffff2e;margin-top:1.6rem}
+.mission-nav a {margin:0;color:#b7c8db;font-size:.9rem}
+.mission-nav a:hover,.mission-nav a:focus-visible {color:white}
+.about-copy p {max-width:55ch;text-wrap:pretty}
+.mission-copy h2 {font-size:clamp(2.8rem,5.8vw,6rem);text-wrap:balance}

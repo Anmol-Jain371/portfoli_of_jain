@@ -47,3 +47,8 @@
   .study-page .current>h3 {animation:study-heading .5s cubic-bezier(.22,.72,.19,1)}
   @keyframes study-heading {from{transform:translateX(.13em);clip-path:inset(0 8% 0 0)}to{transform:none;clip-path:inset(-10%)}}
 }
+
+.engineering-note {border-top:1px solid #8293a75c;margin-top:1.6rem;padding-top:1rem}
+.engineering-note summary {cursor:pointer;font-weight:600}
+.engineering-note div {max-width:61ch;padding:.8rem 0;line-height:1.6}
+.engineering-note output {display:block;margin-top:.75rem}
