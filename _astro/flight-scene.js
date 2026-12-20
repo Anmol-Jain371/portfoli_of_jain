@@ -1,3 +1,4 @@
+import { starAppearance } from './star.js';
 import { fitModel, missionTargets, missionVertex, missionFragment, updateMission } from './mission-flight.js';
 import { landingEarthShader } from './landing-earth.js';
 /**
@@ -3600,6 +3601,7 @@ void main()
   // gl_PointSize = 5.0 * scale + 3.* sin(uTime + sinOffset) + 10. * progress;
   float size = clamp(6.0 * scale,2.,6.);
   gl_PointSize = 2.5 * (size + (sin(uTime * 5. + sinOffset) * 0.5 + 0.5) * 1.9 * scaleFactor  - 1.5 * vawe * scaleFactor) + distTpc * 12.;
+  gl_PointSize = clamp(gl_PointSize * .27, 1., 5.);
 }
 `,d0=`
 varying float vOpacity;
@@ -3615,6 +3617,7 @@ varying vec3 vPos;
 varying vec3 vColor;
 varying float vVawe;
 
+${starAppearance}
 float mod289(float x){return x - floor(x * (1.0 / 289.0)) * 289.0;}
 vec4 mod289(vec4 x){return x - floor(x * (1.0 / 289.0)) * 289.0;}
 vec4 perm(vec4 x){return mod289(((x * 34.0) + 1.0) * x);}
@@ -3657,7 +3660,7 @@ void main()
   vec3 color = mix(uColorD,uColorA,pct);
 
     // gl_FragColor = vec4(vec3(strength * vColor), vScale * vOpacity * uIntro );
-    gl_FragColor = vec4(vec3(strength * color), vScale * vOpacity * uIntro );
+    gl_FragColor = vec4(starColor(pct),starDisc()*vScale*vOpacity*uIntro);
 
   gl_FragColor.a *= (1. - smoothstep(1.,-3.,vPos.z) * 0.8) * (1. - vVawe * 0.3);
 	gl_FragColor.a *= uOpacity;
@@ -3720,5 +3723,5 @@ t.setAttribute("position2",new Mt(targets.alien,3));
 t.setAttribute("position3",fitModel(Zl(s[1],e)));
 t.setAttribute("position4",new Mt(targets.pipeline,3));
 const c=new Mt(n,3);t.setAttribute("normal",c);const u=Float32Array.from({length:e},(_,i)=>i/e);t.setAttribute("opacity",new Mt(u,1));const f=new Float32Array(e*3),d=new Mt(f,3);for(let p=0;p<e;p++){const S=wr[p%wr.length],{r:x,g:v,b}=S;f.set([x,v,b],p*3)}t.setAttribute("color",d);const _=new Float32Array(e*3);for(let p=0;p<e*3;p++)_[p]=Math.random();const g=new Mt(_,1);t.setAttribute("scale",g);const uniforms=Object.fromEntries(["chapter","time","aspect","pixelRatio","visibility","compact"].map(key=>[key,{value:0}]));
-const m=new xi({uniforms,blending:hc,depthWrite:false,depthTest:false,vertexShader:missionVertex,fragmentShader:missionFragment,transparent:true});
+const m=new xi({uniforms,blending:po,depthWrite:false,depthTest:false,vertexShader:missionVertex,fragmentShader:missionFragment,transparent:true});
 Li=new Xh(t,m);Li.frustumCulled=false;Li.visible=false;il.add(Li)}function FE(s){const{count:e,itemSize:t}=s;for(let n=e-1;n>0;n--){const i=Math.floor(Math.random()*(n-1)),r=[s.getX(n),s.getY(n),s.getZ(n)],o=[s.getX(i),s.getY(i),s.getZ(i)];s.set(o,n*t),s.set(r,i*t)}}function OE(s){Pt.to(Oi.position,{...s})}window.addEventListener("mousemove",s=>{Ra.x=2*s.clientX/window.innerWidth-1,Ra.y=-2*s.clientY/window.innerHeight+1,Dn||Pt.set(Ih,{top:s.clientY,left:s.clientX})});const NE=document.querySelectorAll("[data-cursor]");NE.forEach(s=>{s.addEventListener("mouseenter",()=>{Oh=Pt.getProperty(s,"data-cursor"),Nh=0}),s.addEventListener("mouseleave",()=>{Oh=16,Nh=1})});

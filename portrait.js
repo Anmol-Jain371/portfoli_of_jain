@@ -1,13 +1,15 @@
-// Each point keeps its photographic colour and its own path back into the star field.
+import { starAppearance } from './_astro/star.js';
 const vertex = `
 attribute vec2 cell;
 uniform vec2 grid, resolution;
 uniform float gather;
 varying vec2 sampleUV;
 varying float brightness;
+varying float tone;
 float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 void main(){
   vec2 seed=vec2(hash(cell),hash(cell+41.7));
+  tone=clamp(seed.x*.55+.45*(.5+.5*sin(cell.x/grid.x*5.+cell.y/grid.y*4.)),0.,1.);
   sampleUV=(cell+.5+(seed-.5)*.38)/grid;
   vec2 target=(sampleUV-.5)*vec2(1.72,-1.84);
   float phase=smoothstep(0.,.84,gather-.15*seed.x);
@@ -23,13 +25,16 @@ precision mediump float;
 uniform sampler2D photo;
 varying vec2 sampleUV;
 varying float brightness;
+varying float tone;
+${starAppearance}
 void main(){
   vec3 c=texture2D(photo,sampleUV).rgb;
   float edge=length(gl_PointCoord-.5);
   float fade=smoothstep(0.,.065,min(min(sampleUV.x,1.-sampleUV.x),min(sampleUV.y,1.-sampleUV.y)));
-  float paper=smoothstep(.68,.85,min(c.r,min(c.g,c.b)))*(1.-smoothstep(.10,.23,c.r-c.b));
-  float alpha=(1.-smoothstep(.37,.52,edge))*fade*brightness*(1.-.94*paper);
-  gl_FragColor=vec4(.10+.95*c,alpha);
+  float paper=smoothstep(.51,.68,min(c.r,min(c.g,c.b)))*(1.-smoothstep(.13,.24,c.r-c.b));
+  float light=dot(c,vec3(.30,.59,.11));
+  float alpha=starDisc()*fade*brightness*(1.-paper)*smoothstep(.035,.77,light);
+  gl_FragColor=vec4(starColor(tone),alpha);
 }`;
 
 export function mountPortrait() {
@@ -56,7 +61,7 @@ export function mountPortrait() {
     gl.linkProgram(program);
     if(!gl.getProgramParameter(program,gl.LINK_STATUS))return;
     gl.useProgram(program);
-    const cols=innerWidth<760?150:240,rows=Math.round(cols*4/3);
+    const cols=innerWidth<760?108:166,rows=Math.round(cols*4/3);
     const cells=new Float32Array(cols*rows*2);
     for(let i=0;i<cols*rows;i++){cells[i*2]=i%cols;cells[i*2+1]=Math.floor(i/cols);}
     gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,cells,gl.STATIC_DRAW);

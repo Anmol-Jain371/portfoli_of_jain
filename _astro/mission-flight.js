@@ -1,3 +1,4 @@
+import { starAppearance } from './star.js';
 // Geometry targets for the flight scene's single Points object. The same point index
 // follows one continuous path through all four targets.
 function trace(vertices, t) {
@@ -21,6 +22,8 @@ export function missionTargets(count){
     if(group<.38){ // Oval cranium with a tapered chin.
       const h=Math.sin(a);
       x=-.38+Math.cos(a)*(.42+.16*h); y=.15+.56*h;
+      const radius=Math.sqrt(1-depth*depth*4);
+      x=-.38+(x+.38)*radius; y=.15+(y-.15)*radius;
     }else if(group<.58){
       const side=i%2===0?1:-1;
       x=-.38+side*(.19+.12*Math.cos(a));
@@ -35,7 +38,7 @@ export function missionTargets(count){
       const layer=i%3;
       [x,y]=i%5===0?[t*.23-.125,(i%4)*.06-.12]:trace(page,t);
       x+=-.87+.046*layer;y+=.06*layer;
-    }else if(group<.58){[x,y]=trace(cloud,t);y+=.035*Math.sin(t*40);}
+    }else if(group<.58){[x,y]=trace(cloud,t);const radius=Math.sqrt(Math.random());x*=radius;y*=radius;}
     else if(group<.78){
       const line=i%4;
       [x,y]=trace([[.60,-.22+line*.14],[.69,-.22+line*.14],[.72,-.18+line*.14],[1.02,-.18+line*.14]],t);
@@ -63,26 +66,34 @@ attribute float scale,opacity;
 uniform float chapter,time,aspect,pixelRatio,visibility,compact;
 varying vec3 ink;
 varying float alpha;
+varying float tone;
 void main(){
   float t=time, role=opacity, blend=fract(chapter);
   float turn=.24*sin(t*.32), cs=cos(turn), sn=sin(turn);
   mat3 spin=mat3(cs,0.,sn,0.,1.,0.,-sn,0.,cs);
   vec3 sat=spin*position;
+  if(role>.945){
+    float sweep=fract(t*.19);
+    sat=vec3((scale-.5)*1.5*sweep,-.14-.71*sweep+.06*sin(scale*3.14),0.);
+  }
   vec3 alien=position2, suit=spin*position3, cloud=position4;
   vec3 ice=vec3(.44,.76,1.), gold=vec3(1.,.66,.29), red=vec3(1.,.28,.18);
   vec3 alienInk=mix(ice,gold,step(.72,role)),cloudInk=mix(ice,gold,step(.58,role));
   if(role>=.84){
     float packet=fract(alien.x+t*.32);
-    alien.xy=vec2(mix(.73,.30,packet),alien.y-.15*sin(packet*3.14));
+    alien.xy=vec2(mix(.73,-.24,packet),alien.y-.22*sin(packet*3.14));
     alienInk=mix(red,gold,packet)*(.15+1.6*pow(.5+.5*cos((packet-t*.32)*18.85),5.));
   }
   if(role>=.78){
     float packet=fract(floor((role-.78)/.22*3.)/3.+t*.20);
     float flatten=smoothstep(.37,.66,packet);
-    cloud.xy=vec2(mix(-.72,.86,packet)+cloud.x,cloud.y*(1.-.89*flatten)+.075*sin(6.283*packet));
+    float fold=sin(packet*3.14159);
+    float lane=(floor((role-.78)/.22*3.)-1.)*.14;
+    cloud.xy=vec2(mix(-.72,.86,packet)+cloud.x*cos(fold*2.8),
+                  cloud.y*(1.-.89*flatten)+.18*fold+lane*flatten);
     cloudInk=mix(gold,ice,smoothstep(.42,.62,packet));
   }
-  float scan=.51*sin(t*.80);
+  float scan=.92*sin(t*.80);
   float fault=(1.-smoothstep(.018,.092,abs(suit.y-scan)))*smoothstep(-.22,.22,suit.x);
   suit.x+=fault*(.07+.085*sin(suit.y*80.+t*4.));
   vec3 suitInk=mix(mix(ice,vec3(.90,.94,1.),scale),red,fault);
@@ -96,11 +107,13 @@ void main(){
   vec2 centre=mix(vec2(.47,0.),vec2(0.,.37),compact);
   gl_Position=vec4(centre+point.xy*vec2(size/aspect,size),0.,1.);
   gl_PointSize=pixelRatio*(1.40+1.35*scale);
-  ink=mix(c,d,f);alpha=visibility*(.40+.48*scale);
+  tone=clamp(.34*scale+.66*(.5+.5*sin(point.x*3.+point.y*4.+t*.37)),0.,1.);
+  ink=mix(c,d,f);alpha=visibility*(.62+.38*scale);
 }`;
 export const missionFragment=`
-varying vec3 ink;varying float alpha;
-void main(){float dotAlpha=1.-smoothstep(.15,.5,length(gl_PointCoord-.5));gl_FragColor=vec4(ink,dotAlpha*alpha);}`;
+varying float tone;varying float alpha;
+${starAppearance}
+void main(){gl_FragColor=vec4(starColor(tone),starDisc()*alpha);}`;
 
 const sections=[...document.querySelectorAll('.mission-pass')];
 export function updateMission(material,time){
