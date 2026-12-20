@@ -28,3 +28,13 @@ section > .container .grid > .study-link {align-self:end;justify-self:start}
 .about-portrait canvas {pointer-events:none}
 .about-portrait.is-rendering img {opacity:0}
 @media(max-width:760px){#about{padding:5rem 0 3rem}.about-layout{grid-template-columns:1fr;gap:1rem}.about-portrait{width:min(78vw,22rem)}}
+
+.mission-pass {min-height:100svh;display:grid;align-items:center;color:#f7f8fc}
+.mission-copy {max-width:min(42vw,38rem)}
+.mission-number {font-size:.86rem;letter-spacing:.12em;text-transform:uppercase;color:#a7b9cb}
+.mission-copy h2 {font:600 clamp(3.5rem,6.7vw,7rem)/1 "Oswald Variable",sans-serif;margin:1rem 0 1.25rem}
+.mission-copy > p:not(.mission-number) {font-size:clamp(1rem,1.45vw,1.35rem);line-height:1.55;color:#d3dbe3}
+.mission-copy a,.archive-route {display:inline-block;margin-top:1.5rem;color:white}
+.archive-route {margin-left:8vw;text-decoration:underline}
+@media(max-width:760px){.mission-pass{align-items:end;padding:0 0 6vh}.mission-copy{max-width:100%}.mission-copy h2{font-size:clamp(2.4rem,9vw,3.8rem)}}
+.flight-static .mission-pass {min-height:65svh;align-items:center}
