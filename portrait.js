@@ -6,6 +6,7 @@ uniform float gather;
 varying vec2 sampleUV;
 varying float brightness;
 float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 void main(){
   vec2 seed=vec2(hash(cell),hash(cell+41.7));
   sampleUV=(cell+.5+(seed-.5)*.38)/grid;
@@ -23,13 +24,27 @@ precision mediump float;
 uniform sampler2D photo;
 varying vec2 sampleUV;
 varying float brightness;
+vec3 palette(float value){
+  float scaled=value*6.;
+  float index=floor(scaled);
+  float amount=fract(scaled)*.45;
+  vec3 a=vec3(.956,.549,.094);
+  vec3 b=vec3(.251,.537,.867);
+  if(index>=1.) {a=b; b=vec3(.20,.278,.545);}
+  if(index>=2.) {a=b; b=vec3(.541,.345,.580);}
+  if(index>=3.) {a=b; b=vec3(.871,.275,.431);}
+  if(index>=4.) {a=b; b=vec3(.925,.576,.329);}
+  if(index>=5.) {a=b; b=vec3(.956,.549,.094);}
+  return mix(a,b,amount);
+}
 void main(){
   vec3 c=texture2D(photo,sampleUV).rgb;
   float edge=length(gl_PointCoord-.5);
   float fade=smoothstep(0.,.065,min(min(sampleUV.x,1.-sampleUV.x),min(sampleUV.y,1.-sampleUV.y)));
   float paper=smoothstep(.68,.85,min(c.r,min(c.g,c.b)))*(1.-smoothstep(.10,.23,c.r-c.b));
   float alpha=(1.-smoothstep(.37,.52,edge))*fade*brightness*(1.-.94*paper);
-  gl_FragColor=vec4(.10+.95*c,alpha);
+  float paletteIndex=hash(floor(sampleUV*vec2(240.,320.)));
+  gl_FragColor=vec4(palette(paletteIndex)*(0.58+.42*min(1.,c.r+c.g+c.b)),alpha);
 }`;
 
 export function mountPortrait() {

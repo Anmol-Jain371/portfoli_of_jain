@@ -69,7 +69,7 @@ void main(){
   mat3 spin=mat3(cs,0.,sn,0.,1.,0.,-sn,0.,cs);
   vec3 sat=spin*position;
   vec3 alien=position2, suit=spin*position3, cloud=position4;
-  vec3 ice=vec3(.44,.76,1.), gold=vec3(1.,.66,.29), red=vec3(1.,.28,.18);
+  vec3 ice=vec3(.251,.537,.867), gold=vec3(.956,.549,.094), red=vec3(.871,.275,.431);
   vec3 alienInk=mix(ice,gold,step(.72,role)),cloudInk=mix(ice,gold,step(.58,role));
   if(role>=.84){
     float packet=fract(alien.x+t*.32);
@@ -103,10 +103,13 @@ varying vec3 ink;varying float alpha;
 void main(){float dotAlpha=1.-smoothstep(.15,.5,length(gl_PointCoord-.5));gl_FragColor=vec4(ink,dotAlpha*alpha);}`;
 
 const sections=[...document.querySelectorAll('.mission-pass')];
+const about=document.querySelector('#about');
 export function updateMission(material,time){
   const height=innerHeight;
   const centers=sections.map(s=>{const r=s.getBoundingClientRect();return (r.top+r.height*.5)/height-.5;});
-  const visibility=Math.max(0,Math.min(1,(1-centers[0])*1.6,(1+centers[3])*1.6));
+  const aboutRect=about?.getBoundingClientRect();
+  const aboutClear=aboutRect ? Math.min(1,Math.max(0,(-aboutRect.bottom/height+.12)*4)) : 1;
+  const visibility=aboutClear*Math.max(0,Math.min(1,(1-centers[0])*1.6,(1+centers[3])*1.6));
   const u=material.uniforms;
   u.visibility.value=visibility;
   if(!visibility)return false;

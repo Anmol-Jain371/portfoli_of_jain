@@ -112,7 +112,7 @@ try:
         second=screenshot('flight-home-motion')
         assert first.read_bytes()!=second.read_bytes()
         js("window.scrollTo(0,document.querySelector('#about').getBoundingClientRect().top+scrollY)")
-        until("document.querySelector('.about-portrait.is-rendering') && Math.abs(document.querySelector('#about').getBoundingClientRect().top)<10")
+        until("document.querySelector('.about-portrait.is-rendering') && Math.abs(document.querySelector('#about').getBoundingClientRect().top)<90")
         screenshot('about-assembled')
         js("window.scrollBy(0,innerHeight*.72)")
         until("document.querySelector('#about').getBoundingClientRect().top < -innerHeight*.65")

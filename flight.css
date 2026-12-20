@@ -18,6 +18,7 @@ section > .container .grid > .study-link {align-self:end;justify-self:start}
 @media(max-width:700px){#contacts h2{white-space:normal}#home .subtitle{max-width:23ch}}
 #home:has(+ #about) {margin-bottom:0}
 #about {display:grid;align-items:center;min-height:100svh;padding:7vh 0;color:#edf0f5;background:linear-gradient(90deg,#040609fa,#040609eb 58%,#040609cf)}
+#about::after {content:"";position:absolute;left:0;right:0;height:16rem;margin-top:calc(100svh - 4rem);background:linear-gradient(180deg,#040609,transparent);pointer-events:none}
 .about-layout {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%}
 .about-copy {max-width:37rem}
 .about-copy h2 {font:600 clamp(3.2rem,7vw,7rem)/1 "Oswald Variable",sans-serif;text-transform:uppercase;margin-bottom:1.4rem}
@@ -38,3 +39,6 @@ section > .container .grid > .study-link {align-self:end;justify-self:start}
 .archive-route {margin-left:8vw;text-decoration:underline}
 @media(max-width:760px){.mission-pass{align-items:end;padding:0 0 6vh}.mission-copy{max-width:100%}.mission-copy h2{font-size:clamp(2.4rem,9vw,3.8rem)}}
 .flight-static .mission-pass {min-height:65svh;align-items:center}
+#main-header nav > ul > li {opacity:1!important;visibility:visible!important;transform:none!important}
+#main-header nav > ul > li.has-dropdown > span {opacity:1!important;visibility:visible!important}
+.mission-pass {scroll-margin-top:4rem}
