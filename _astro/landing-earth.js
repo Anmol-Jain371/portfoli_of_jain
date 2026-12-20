@@ -4,10 +4,10 @@ uniform sampler2D earthMap;
 uniform float flightProgress;
 vec3 openingEarth(vec3 sky, vec2 uv) {
   float visibility = smoothstep(0.06, 0.92, uIntro)
-                   * (1.0 - smoothstep(0.008, 0.085, flightProgress));
+                   * (1.0 - smoothstep(0.015, 0.13, flightProgress));
   if (visibility <= 0.0) return sky;
   float aspect = uResolution.x / uResolution.y;
-  float radius = min(0.405, aspect * 0.36);
+  float radius = min(0.455, aspect * 0.36);
   // A chord 0.32 radii beyond the centre leaves 70% of the disc on screen.
   vec2 centre = vec2(aspect - 0.32 * radius, aspect < 0.9 ? 0.64 : 0.50);
   vec2 point = (vec2(uv.x * aspect, uv.y) - centre) / radius;
