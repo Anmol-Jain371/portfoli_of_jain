@@ -1,7 +1,7 @@
 import { starAppearance } from './_astro/star.js';
 const vertex = `
 attribute vec2 cell;
-uniform vec2 grid, resolution;
+uniform vec2 grid, resolution, frameScale, origin;
 uniform float gather;
 varying vec2 sampleUV;
 varying float brightness;
@@ -14,11 +14,11 @@ void main(){
   vec2 target=(sampleUV-.5)*vec2(1.72,-1.84);
   float phase=smoothstep(0.,.84,gather-.15*seed.x);
   float angle=seed.y*6.283185;
-  vec2 offset=vec2(cos(angle),sin(angle))*(.32+1.75*seed.x);
-  vec2 drift=offset*(1.-phase)+vec2(-offset.y,offset.x)*sin(phase*3.14159)*.24;
-  gl_Position=vec4(target+drift,0.,1.);
-  gl_PointSize=mix(1.,resolution.x/grid.x*1.02,phase);
-  brightness=mix(.12+.28*seed.y,1.,phase);
+  vec2 sky=seed*2.15-1.075;
+  vec2 arc=vec2(cos(angle),sin(angle))*.13*sin(phase*3.14159);
+  gl_Position=vec4(mix(sky,origin+target*frameScale,phase)+arc,0.,1.);
+  gl_PointSize=mix(1.7,resolution.x*frameScale.x/grid.x*1.02,phase);
+  brightness=mix(.02+.65*step(.985,seed.y),1.,phase);
 }`;
 const fragment = `
 precision mediump float;
@@ -74,6 +74,8 @@ export function mountPortrait() {
     gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
     gl.uniform2f(gl.getUniformLocation(program,'grid'),cols,rows);
     const resolution=gl.getUniformLocation(program,'resolution'),gather=gl.getUniformLocation(program,'gather');
+    section.prepend(canvas);
+    const frameScale=gl.getUniformLocation(program,'frameScale'),origin=gl.getUniformLocation(program,'origin');
     let last=-1;
     draw=()=>{
       const rect=section.getBoundingClientRect();
@@ -84,6 +86,9 @@ export function mountPortrait() {
       if(canvas.width===w && canvas.height===h && Math.abs(last-amount)<.0002)return;
       last=amount;
       if(canvas.width!==w || canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h);}
+      const box=figure.getBoundingClientRect(),area=canvas.getBoundingClientRect();
+      gl.uniform2f(frameScale,box.width/area.width,box.height/area.height);
+      gl.uniform2f(origin,2*(box.left+box.width/2-area.left)/area.width-1,1-2*(box.top+box.height/2-area.top)/area.height);
       gl.uniform2f(resolution,w,h);gl.uniform1f(gather,amount);
       gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.POINTS,0,cols*rows);
       figure.classList.add('is-rendering');

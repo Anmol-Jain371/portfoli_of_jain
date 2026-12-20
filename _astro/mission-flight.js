@@ -101,14 +101,22 @@ void main(){
   if(chapter>=1.){p=alien;q=suit;c=alienInk;d=suitInk;}
   if(chapter>=2.){p=suit;q=cloud;c=suitInk;d=cloudInk;}
   if(chapter>=3.){p=cloud;q=cloud;c=cloudInk;d=cloudInk;}
-  float f=smoothstep(.18,.82,blend);
-  vec3 point=mix(p,q,f)+normal*.45*sin(f*3.14159);
+  // Each star keeps its sky address through release, drift and recapture.
+  float lag=.09*role;
+  float release=smoothstep(.10+lag,.40+lag,blend);
+  float capture=smoothstep(.51+lag,.83+lag,blend);
+  float scattered=max(1.-visibility,release*(1.-capture));
   float size=mix(min(.66,.42*aspect),min(.40,.80*aspect),compact);
   vec2 centre=mix(vec2(.47,0.),vec2(0.,.37),compact);
-  gl_Position=vec4(centre+point.xy*vec2(size/aspect,size),0.,1.);
+  vec2 anchor=centre+mix(p.xy,q.xy,capture)*vec2(size/aspect,size);
+  vec2 sky=vec2(scale,role)*2.18-1.09;
+  sky+=.026*vec2(cos(t*.24+role*12.),sin(t*.27+scale*12.));
+  vec2 arc=vec2(normal.y/aspect,-normal.x)*sin(scattered*3.14159)*.13;
+  gl_Position=vec4(mix(anchor,sky,scattered)+arc,0.,1.);
   gl_PointSize=pixelRatio*(1.40+1.35*scale);
-  tone=clamp(.34*scale+.66*(.5+.5*sin(point.x*3.+point.y*4.+t*.37)),0.,1.);
-  ink=mix(c,d,f);alpha=visibility*(.62+.38*scale);
+  tone=clamp(scale*.58+role*.42,0.,1.);
+  ink=mix(c,d,capture);
+  alpha=visibility*(.62+.38*scale)*mix(1.,.016+.70*step(.985,fract(role*173.31+scale*13.17)),scattered);
 }`;
 export const missionFragment=`
 varying float tone;varying float alpha;
@@ -119,6 +127,11 @@ const sections=[...document.querySelectorAll('.mission-pass')];
 export function updateMission(material,time){
   const height=innerHeight;
   const centers=sections.map(s=>{const r=s.getBoundingClientRect();return (r.top+r.height*.5)/height-.5;});
+  for(let i=0;i<sections.length;i++){
+    const reveal=Math.min(1,Math.max(0,(.84-centers[i])/.60));
+    const value=reveal.toFixed(3);
+    if(sections[i].style.getPropertyValue('--entry')!==value)sections[i].style.setProperty('--entry',value);
+  }
   const visibility=Math.max(0,Math.min(1,(1-centers[0])*1.6,(1+centers[3])*1.6));
   const u=material.uniforms;
   u.visibility.value=visibility;
