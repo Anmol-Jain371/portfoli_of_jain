@@ -31,4 +31,5 @@ if (['#name','#work','#contact'].includes(location.hash) || location.search.incl
   };
   setTimeout(fallback, 18000);
   import('/_astro/flight-scene.js').catch(fallback);
+  import('./portrait.js').then(module => module.mountPortrait()).catch(() => {});
 }
