@@ -3,6 +3,12 @@
 .flight-loading #content,.flight-loading #main-header {opacity:0}
 .signature {font:800 2rem/1 "Oswald Variable",sans-serif;letter-spacing:-.08em}
 .signature span {color:#9cb8e1}
+#loader progress {position:absolute;top:58%;width:min(65vw,360px);height:3px;accent-color:#87bcec}
+.loading-status {position:absolute;top:62%;font-size:.8rem;letter-spacing:.06em}
+.loading-continue {position:absolute;top:70%;font-size:.9rem;letter-spacing:0;text-decoration:underline}
+#contacts {position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 120%,#153c64 0%,transparent 65%)}
+#contacts::before {content:'';position:absolute;width:140%;height:70%;left:-20%;bottom:-50%;border:1px solid #7bb7e766;border-radius:50%;pointer-events:none;box-shadow:0 -12px 70px #4696d71a}
+#contacts .container {position:relative}
 .study-link {display:inline-block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}
 section > .container .grid > .study-link {align-self:end;justify-self:start}
 #contacts h2 {font-size:clamp(2.4rem,8vw,8rem)}

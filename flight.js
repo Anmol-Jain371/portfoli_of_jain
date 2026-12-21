@@ -29,7 +29,15 @@ if (['#name','#work','#contact'].includes(location.hash) || location.search.incl
       location.replace(url);
     }
   };
-  setTimeout(fallback, 18000);
+  window.addEventListener('flight-failed', fallback, {once:true});
+  setTimeout(() => {
+    if (page.dataset.sceneReady) return;
+    const continueLink = document.createElement('a');
+    continueLink.href = '?still=1';
+    continueLink.className = 'loading-continue';
+    continueLink.textContent = 'Continue to portfolio';
+    document.querySelector('#loader').append(continueLink);
+  }, 8000);
   import('/_astro/flight-scene.js').catch(fallback);
   import('./portrait.js').then(module => module.mountPortrait()).catch(() => {});
 }

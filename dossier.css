@@ -52,3 +52,8 @@
 .engineering-note summary {cursor:pointer;font-weight:600}
 .engineering-note div {max-width:61ch;padding:.8rem 0;line-height:1.6}
 .engineering-note output {display:block;margin-top:.75rem}
+.architecture {margin:2rem 0}
+.architecture figcaption {font-weight:600;margin-bottom:1rem}
+.architecture ol {display:flex;list-style:none;padding:0;gap:1.4rem;flex-wrap:wrap}
+.architecture li {flex:1 1 130px;position:relative;padding:.9rem 0;border-top:1px solid #82a6c9;line-height:1.5}
+.architecture li:not(:last-child)::after {content:'→';position:absolute;right:-1.2rem;top:.9rem;color:#82a6c9}

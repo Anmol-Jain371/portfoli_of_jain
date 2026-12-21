@@ -1,5 +1,26 @@
 'use strict';
 const requestedStudy = new URLSearchParams(location.search).get('study');
+const architecture = {
+  yld: ['Sentinel-2 and radar observations', 'Spectral features and canopy comparison', 'Model evaluation with field evidence'],
+  sentinelx: ['Paste or form submission', 'Local detection rules', 'Warning and redaction', 'User submits reviewed text'],
+  visionguard: ['Incoming image', 'Fingerprint and cache lookup', 'Object and landmark detection', 'Classification and stored result'],
+  analyzer: ['Document upload', 'SQS job queue', 'Lambda parsing and evaluation', 'Retrievable screening result']
+};
+for (const [id, stages] of Object.entries(architecture)) {
+  const article = document.getElementById(id);
+  const figure = document.createElement('figure');
+  figure.className = 'architecture';
+  const caption = document.createElement('figcaption');
+  caption.textContent = 'System flow';
+  const flow = document.createElement('ol');
+  for (const stage of stages) {
+    const item = document.createElement('li');
+    item.textContent = stage;
+    flow.append(item);
+  }
+  figure.append(caption, flow);
+  article.querySelector('.stack').after(figure);
+}
 const projects = Array.from(document.querySelectorAll('.rp'));
 const activeStudy = projects.find(article => article.id === requestedStudy);
 if (activeStudy) {
